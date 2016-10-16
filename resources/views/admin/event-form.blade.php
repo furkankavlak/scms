@@ -1,0 +1,141 @@
+@extends('layouts.admin.master')
+
+@section('style')
+<link rel="stylesheet" type="text/css" href="{{ asset('bucket/js/bootstrap-datetimepicker/css/datetimepicker.css') }}" />
+@endsection
+
+@section('content')
+<div class="row">
+    <div class="col-lg-12">
+        <section class="panel">
+            <header class="panel-heading">
+                {{ isset($title) ? $title:'' }}
+            </header>
+            <div class="panel-body">
+                <div class="form">
+  									@if (Session::has('message'))
+  									<div class="flash alert-success">
+  											<p class="panel-body">
+  													{{ Session::get('message') }}
+  											</p>
+  									</div>
+  									@elseif (Session::has('error'))
+  									<div class="flash alert-danger">
+  											<p class="panel-body">
+  													{{ Session::get('error') }}
+  											</p>
+  									</div>
+  									@endif
+                    <form class="form-horizontal" id="event-form" method="post">
+                        {{ csrf_field() }}
+                        <div class="form-group ">
+                            <label for="name" class="control-label col-lg-3">@lang('admin.event_name')</label>
+                            <div class="col-lg-6">
+                                <input class="form-control " id="name" name="name" type="text" minlength="3" value="{{ isset($event) ? $event->name : old('name') }}" required />
+                                @if ($errors->has('name'))
+                                    <div class="alert alert-block alert-danger fade in">
+                                        <strong>{{ $errors->first('name') }}</strong>
+                                    </div>
+                                @endif
+                            </div>
+                        </div>
+                        <div class="form-group ">
+                            <label for="slug" class="control-label col-lg-3">@lang('admin.event_slug')</label>
+                            <div class="col-lg-6">
+                                <input class="form-control " id="slug" name="slug" type="text" minlength="3" value="{{ isset($event) ? $event->slug : old('slug') }}" required />
+                                @if ($errors->has('slug'))
+                                    <div class="alert alert-block alert-danger fade in">
+                                        <strong>{{ $errors->first('slug') }}</strong>
+                                    </div>
+                                @endif
+                            </div>
+                        </div>
+                        <div class="form-group ">
+                            <label for="start" class="control-label col-lg-3">@lang('admin.start')</label>
+                            <div class="col-lg-6">
+                                <input type="text" id="start" name="start" class="form_datetime form-control" type="text" value="{{ isset($event) ? date('d/m/Y H:i', strtotime($event->start_at)) : old('start') }}" required>
+                                @if ($errors->has('start'))
+                                    <div class="alert alert-block alert-danger fade in">
+                                        <strong>{{ $errors->first('start') }}</strong>
+                                    </div>
+                                @endif
+                            </div>
+                        </div>
+                        <div class="form-group ">
+                            <label for="end" class="control-label col-lg-3">@lang('admin.end')</label>
+                            <div class="col-lg-6">
+                                <input type="text" id="end" name="end" class="form_datetime form-control" type="text" value="{{ isset($event) ? date('d/m/Y H:i', strtotime($event->end_at)) : old('end') }}" required>
+                                @if ($errors->has('end'))
+                                    <div class="alert alert-block alert-danger fade in">
+                                        <strong>{{ $errors->first('end') }}</strong>
+                                    </div>
+                                @endif
+                            </div>
+                        </div>
+                        <div class="form-group ">
+                            <label for="place" class="control-label col-lg-3">@lang('admin.event_place')</label>
+                            <div class="col-lg-6">
+                                <input class="form-control " id="place" name="place" type="text" minlength="3" value="{{ isset($event) ? $event->place : old('place') }}" required />
+                                @if ($errors->has('place'))
+                                    <div class="alert alert-block alert-danger fade in">
+                                        <strong>{{ $errors->first('place') }}</strong>
+                                    </div>
+                                @endif
+                            </div>
+                        </div>
+                        <div class="form-group ">
+                            <label for="address" class="control-label col-lg-3">@lang('admin.address')</label>
+                            <div class="col-lg-6">
+                                <input class="form-control " id="address" name="address" type="text" minlength="3" value="{{ isset($event) ? $event->address : old('address') }}" required />
+                                @if ($errors->has('address'))
+                                    <div class="alert alert-block alert-danger fade in">
+                                        <strong>{{ $errors->first('address') }}</strong>
+                                    </div>
+                                @endif
+                            </div>
+                        </div>
+                        <div class="form-group ">
+                            <label for="description" class="control-label col-lg-3">@lang('admin.description')</label>
+                            <div class="col-lg-6">
+                                <textarea class="form-control " id="description" name="description" type="text" minlength="3" required>{{ isset($event) ? $event->description : old('description') }}</textarea>
+                                @if ($errors->has('description'))
+                                    <div class="alert alert-block alert-danger fade in">
+                                        <strong>{{ $errors->first('description') }}</strong>
+                                    </div>
+                                @endif
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-lg-offset-3 col-lg-6">
+                                <button class="btn btn-primary" type="submit">@lang('global.save')</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </section>
+    </div>
+</div>
+@endsection
+
+@section('script')
+<script type="text/javascript" src="{{ asset('bucket/js/jquery.validate.min.js') }}"></script>
+<script type="text/javascript" src="{{ asset('bucket/js/bootstrap-datetimepicker/js/bootstrap-datetimepicker.js') }}"></script>
+<script type="text/javascript">
+  $("#event-form").validate();
+  $(".form_datetime").datetimepicker({format: 'dd/mm/yyyy hh:ii', autoclose: true});
+
+  function slugify(text){
+    return text.toString().toLowerCase()
+      .replace(/\s+/g, '-')           // Replace spaces with -
+      .replace(/[^\w\-]+/g, '')       // Remove all non-word chars
+      .replace(/\-\-+/g, '-')         // Replace multiple - with single -
+      .replace(/^-+/, '')             // Trim - from start of text
+      .replace(/-+$/, '');            // Trim - from end of text
+  }
+  $("#name").keyup(function(){
+    $("#slug").val(slugify($(this).val()));
+  });
+</script>
+@endsection

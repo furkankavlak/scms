@@ -1,0 +1,75 @@
+@extends('layouts.admin.master')
+
+@section('style')
+<!--dynamic table-->
+    <link href="{{ asset('bucket/js/advanced-datatable/css/demo_page.css') }}" rel="stylesheet" />
+    <link href="{{ asset('bucket/js/advanced-datatable/css/demo_table.css') }}" rel="stylesheet" />
+    <link rel="stylesheet" href="{{ asset('bucket/js/data-tables/DT_bootstrap.css') }}" />
+    <link href="{{ asset('bucket/css/icons.css') }}" rel="stylesheet" />
+@endsection
+
+@section('content')
+<div class="row">
+    <div class="col-lg-12">
+        <section class="panel">
+            <header class="panel-heading">
+                {{ isset($title) ? $title:'' }}
+                <span class="tools pull-right">
+                    <a class="fa fa-chevron-down" href="javascript:;"></a>
+                    <a class="fa fa-cog" href="javascript:;"></a>
+                    <a class="fa fa-times" href="javascript:;"></a>
+                 </span>
+            </header>
+            <div class="panel-body">
+              @if (Session::has('message'))
+              <div class="flash alert-success">
+                  <p class="panel-body">
+                      {{ Session::get('message') }}
+                  </p>
+              </div>
+              @elseif (Session::has('error'))
+              <div class="flash alert-danger">
+                  <p class="panel-body">
+                      {{ Session::get('error') }}
+                  </p>
+              </div>
+              @endif
+              <table class="display table table-bordered table-striped">
+                <thead>
+                  <tr>
+                    <th>@lang('global.name')</th>
+                    <th>@lang('global.date')</th>
+                    <th>@lang('global.place')</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @foreach($events as $event)
+                  <tr class="gradeU">
+                    <td>{{ $event->name }}</td>
+                    <td>{{ date('d/m/Y H:i', strtotime($event->start_at)) }}</td>
+                    <td>{{ $event->place }}</td>
+                    <td class="icon-column">
+                      <a href="{{ url('management/event/edit/'.$event->id) }}"><span rel="tooltip" title="@lang('admin.edit')" data-placement="bottom"><i class="icol-pencil"></i></span></a>&nbsp;&nbsp;
+                      <a href="{{ url('management/event/delete/'.$event->id) }}"><span rel="tooltip" title="@lang('admin.delete')" data-placement="bottom"><i class="icol-cross"></i></span></a>
+                    </td>
+                  </tr>
+                  @endforeach
+                </tbody>
+              </table>
+            </div>
+        </section>
+    </div>
+</div>
+@endsection
+
+@section('script')
+<!--dynamic table-->
+<script type="text/javascript" language="javascript" src="{{ asset('bucket/js/advanced-datatable/js/jquery.dataTables.js') }}"></script>
+<script type="text/javascript" src="{{ asset('bucket/js/data-tables/DT_bootstrap.js') }}"></script>
+<!--script for this page-->
+<script type="text/javascript">
+  $('table').dataTable();
+</script>
+
+@endsection

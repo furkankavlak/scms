@@ -69,6 +69,26 @@
                       </li>
                     </ul>
                 </li>
+                <li class="sub-menu">
+                    <a href="javascript:;" @if(Request::is('management/event*')) class="active" @endif >
+                        <i class="fa fa-users"></i>
+                        <span>@lang('admin.events')</span>
+                    </a>
+                    <ul class="sub">
+                      <li @if(Request::is('management/event/add')) class="active" @endif >
+                        <a href="{{ url('management/event/add') }}">
+                          <i class="fa fa-user-plus"></i>
+                          <span>@lang('admin.add_event')</span>
+                        </a>
+                      </li>
+                      <li @if(Request::is('management/event/list')) class="active" @endif >
+                        <a href="{{ url('management/event/list') }}">
+                          <i class="fa fa-users"></i>
+                          <span>@lang('admin.events_list')</span>
+                        </a>
+                      </li>
+                    </ul>
+                </li>
             </ul>
           </div>
         <!-- sidebar menu end-->

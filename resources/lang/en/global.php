@@ -13,6 +13,16 @@ return [
     |
     */
 
+    'home' => 'Home',
+    'show' => 'Show',
+    'edit' => 'Edit',
+    'delete' => 'Delete',
+    'save' => 'Save',
+
+    'name' => 'Name',
+    'date' => 'Date',
+    'place' => 'Place',
+
     'error' => 'Error',
     'membership_error' => '',
 

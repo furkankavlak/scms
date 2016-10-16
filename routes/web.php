@@ -41,6 +41,13 @@ Route::group(['middleware' => ['auth', 'admin']], function () {
     Route::post('management/department/edit/{id}', 'DepartmentController@update');
     Route::get('management/department/delete/{id}', 'DepartmentController@delete');
 
+    Route::get('management/event/list', 'EventController@all');
+    Route::get('management/event/add', 'EventController@add');
+    Route::post('management/event/add', 'EventController@store');
+    Route::get('management/event/edit/{id}', 'EventController@edit');
+    Route::post('management/event/edit/{id}', 'EventController@update');
+    Route::get('management/event/delete/{id}', 'EventController@delete');
+
 });
 
 

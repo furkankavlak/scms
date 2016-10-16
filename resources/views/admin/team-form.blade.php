@@ -48,7 +48,7 @@
                         </div>
                         <div class="form-group">
                             <div class="col-lg-offset-3 col-lg-6">
-                                <button class="btn btn-primary" type="submit">Kaydet</button>
+                                <button class="btn btn-primary" type="submit">@lang('global.save')</button>
                             </div>
                         </div>
                     </form>
