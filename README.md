@@ -1,1 +1,1 @@
-# scms
+# Student Clubs Management System
