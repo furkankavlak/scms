@@ -11,6 +11,22 @@ class DatabaseSeeder extends Seeder
      */
     public function run()
     {
-        // $this->call(UsersTableSeeder::class);
+      DB::table('users')->insert([
+          'group_id' => 10,
+          'department_id' => '1',
+          'student_number' => '20130601026',
+          'name' => 'Furkan Kavlak',
+          'email' => 'furkan@kavlak.me',
+          'password' => bcrypt('1446845'),
+          'phone' => '05436456686',
+          'birthday' => '1994-05-24',
+          'whatsapp' => 1,
+      ]);
+      DB::table('departments')->insert([
+          'name' => 'Software Engineering'
+      ]);
+      DB::table('teams')->insert([
+          'name' => 'Organisation'
+      ]);
     }
 }

@@ -68,6 +68,8 @@ class RegisterController extends Controller
     {
         $data = array_map('trim', $data);
 
+        $whatsapp = array_key_exists('whatsapp', $data) ? 1 : 0;
+
         return User::create([
             'department_id' => $data['department'],
             'student_number' => $data['student_number'],
@@ -76,7 +78,7 @@ class RegisterController extends Controller
             'password' => bcrypt($data['password']),
             'phone' => $data['phone'],
             'birthday' => $data['birthday'],
-            'whatsapp' => intval($data['whatsapp']),
+            'whatsapp' => $whatsapp,
         ]);
     }
 }

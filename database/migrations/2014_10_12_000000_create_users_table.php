@@ -24,11 +24,13 @@ class CreateUsersTable extends Migration
             $table->string('phone');
             $table->date('birthday');
             $table->string('photo', 44)->nullable();
+            $table->longText('bio')->nullable();
             $table->string('password');
             $table->boolean('whatsapp')->default(0);
             $table->boolean('confirmed')->default(0);
             $table->rememberToken();
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

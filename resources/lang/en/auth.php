@@ -28,6 +28,10 @@ return [
 
     'register' => 'Register',
     'login' => 'Login',
-    'logout' => 'Logout'
+    'logout' => 'Logout',
+    'submit' => 'Submit',
+
+    'remember_me' => 'Remember Me',
+    'forgot_password' => 'Forgot Your Password?',
 
 ];
