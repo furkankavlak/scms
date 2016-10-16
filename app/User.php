@@ -44,8 +44,12 @@ class User extends Authenticatable
 
     public function team()
     {
-      if($this->team_id)
-        return $this->belongsTo('App\Team', 'team_id');
+      return $this->belongsTo('App\Team', 'team_id');
+    }
+
+    public function photo($size)
+    {
+      return url('photos/'.$size.'/'.($this->photo ? $this->photo : 'default').'.jpg');
     }
 
 

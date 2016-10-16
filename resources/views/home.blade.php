@@ -9,7 +9,14 @@
 
                 <div class="panel-body">
                     You are logged in!
-                    {{ Auth::user()->team->name }}
+                    @if(Auth::check())
+                    {{ Auth::user()->team ? Auth::user()->team->name : 'Takım yok' }}
+                    @endif
+
+                    @if(Auth::check() && Auth::user()->group_id == 10)
+                    <br /><br />
+                    <a href="{{ url('management') }}" class="btn btn-primary">Management</a>
+                    @endif
                 </div>
             </div>
         </div>

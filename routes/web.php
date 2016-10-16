@@ -18,7 +18,8 @@
 Route::get('/', function () { return view('home'); });
 
 Route::group(['middleware' => ['auth', 'admin']], function () {
-    Route::get('ok', function () {  });
+    Route::get('management', 'AdminController@home');
+    Route::get('management/member/list', 'UserController@all');
 });
 
 Auth::routes();

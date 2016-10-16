@@ -49,8 +49,8 @@
                 <ul class="nav navbar-nav navbar-right">
                     <!-- Authentication Links -->
                     @if (Auth::guest())
-                        <li><a href="{{ url('/giris') }}">Login</a></li>
-                        <li><a href="{{ url('/basvur') }}">Register</a></li>
+                        <li><a href="{{ url('/login') }}">Login</a></li>
+                        <li><a href="{{ url('/register') }}">Register</a></li>
                     @else
                         <li class="dropdown">
                             <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">
@@ -59,13 +59,13 @@
 
                             <ul class="dropdown-menu" role="menu">
                                 <li>
-                                    <a href="{{ url('/cikis') }}"
+                                    <a href="{{ url('/logout') }}"
                                         onclick="event.preventDefault();
-                                                 document.getElementById('cikis-form').submit();">
+                                                 document.getElementById('logout-form').submit();">
                                         @lang('auth.logout')
                                     </a>
 
-                                    <form id="cikis-form" action="{{ url('/cikis') }}" method="POST" style="display: none;">
+                                    <form id="logout-form" action="{{ url('/logout') }}" method="POST" style="display: none;">
                                         {{ csrf_field() }}
                                     </form>
                                 </li>

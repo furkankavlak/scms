@@ -1,1 +1,1 @@
-# Student Clubs Management System
+# Student Club Management System
