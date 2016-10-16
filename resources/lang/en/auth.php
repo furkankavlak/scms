@@ -18,6 +18,7 @@ return [
 
     'name' => 'Name Surname',
     'department' => 'Department',
+    'grade' => 'Grade',
     'student_number' => 'Student Number',
     'email' => 'E-mail',
     'password' => 'Password',

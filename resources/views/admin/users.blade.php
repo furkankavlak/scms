@@ -37,19 +37,24 @@
               <table class="display table table-bordered table-striped">
                 <thead>
                   <tr>
-                    <th>Ad</th>
-                    <th>E-mail</th>
-                    <th>İşlemler</th>
+                    <th>Student Number</th>
+                    <th>Name</th>
+                    <th>Department</th>
+                    <th>Class</th>
+                    <th></th>
                   </tr>
                 </thead>
                 <tbody>
                   @foreach($users as $user)
                   <tr class="gradeU">
+                    <td>{{ $user->student_number }}</td>
                     <td>{{ $user->name }}</td>
-                    <td>{{ $user->email }}</td>
+                    <td>{{ $user->department->name }}</td>
+                    <td>{{ $user->grade() }}</td>
                     <td class="icon-column">
-                      <a href="{{ url('admin/kullanici/duzenle/'.$user->id) }}"><span rel="tooltip" title="Düzenle" data-placement="bottom"><i class="icol-pencil"></i></span></a>&nbsp;&nbsp;
-                      <a href="{{ url('admin/kullanici/sil/'.$user->id) }}"><span rel="tooltip" title="Sil" data-placement="bottom"><i class="icol-cross"></i></span></a>
+                      <a href="{{ url('management/member/show/'.$user->id) }}"><span rel="tooltip" title="Show" data-placement="bottom"><i class="icol-magnifier"></i></span></a>&nbsp;&nbsp;
+                      <a href="{{ url('management/member/edit/'.$user->id) }}"><span rel="tooltip" title="Edit" data-placement="bottom"><i class="icol-pencil"></i></span></a>&nbsp;&nbsp;
+                      <a href="{{ url('management/member/delete/'.$user->id) }}"><span rel="tooltip" title="Delete" data-placement="bottom"><i class="icol-cross"></i></span></a>
                     </td>
                   </tr>
                   @endforeach

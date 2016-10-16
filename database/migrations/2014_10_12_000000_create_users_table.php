@@ -18,6 +18,8 @@ class CreateUsersTable extends Migration
             $table->tinyInteger('group_id')->default(1);
             $table->tinyInteger('team_id')->nullable();
             $table->mediumInteger('department_id');
+            $table->tinyInteger('grade')->nullable();
+            $table->tinyInteger('gender')->nullable();
             $table->string('student_number');
             $table->string('name');
             $table->string('email')->unique();
@@ -25,6 +27,7 @@ class CreateUsersTable extends Migration
             $table->date('birthday');
             $table->string('photo', 44)->nullable();
             $table->longText('bio')->nullable();
+            $table->string('website')->nullable();
             $table->string('password');
             $table->boolean('whatsapp')->default(0);
             $table->boolean('confirmed')->default(0);

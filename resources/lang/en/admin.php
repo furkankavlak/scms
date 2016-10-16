@@ -17,7 +17,8 @@ return [
     'members' => 'Members',
     'member_list' => 'Member List',
     'member_confirmation' => 'Member Confirmation',
-    'logout' => 'Logout',
+    'applications' => 'Applications',
+    'logout' => 'Logout'
 
 
 ];

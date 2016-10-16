@@ -42,11 +42,37 @@
                             <label for="department" class="col-md-4 control-label">@lang('auth.department')</label>
 
                             <div class="col-md-6">
-                                <input id="department" type="text" class="form-control" name="department" value="{{ old('department') }}" required>
+                                <select class="form-control" name="department">
+                                  <option value="0"></option>
+                                  @foreach(App\Department::all() as $department)
+                                  <option value="{{ $department['id'] }}"{{ $department['id']==old('department') ? ' selected':'' }}>{{ $department['name'] }}</option>
+                                  @endforeach
+                                </select>
 
                                 @if ($errors->has('department'))
                                     <span class="help-block">
                                         <strong>{{ $errors->first('department') }}</strong>
+                                    </span>
+                                @endif
+                            </div>
+                        </div>
+
+                        <div class="form-group{{ $errors->has('class') ? ' has-error' : '' }}">
+                            <label for="class" class="col-md-4 control-label">@lang('auth.grade')</label>
+
+                            <div class="col-md-6">
+                                <select class="form-control" name="class">
+                                  <option value="0">Prep Student</option>
+                                  <option value="1">1st</option>
+                                  <option value="2">2nd</option>
+                                  <option value="3">3rd</option>
+                                  <option value="4">4th</option>
+                                  <option value="5">Graduated</option>
+                                </select>
+
+                                @if ($errors->has('class'))
+                                    <span class="help-block">
+                                        <strong>{{ $errors->first('class') }}</strong>
                                     </span>
                                 @endif
                             </div>
@@ -127,7 +153,7 @@
                             <div class="col-md-offset-4">
 
                                 <label for="whatsapp">
-                                  <input id="whatsapp" type="checkbox" name="whatsapp" value="1">
+                                  <input id="whatsapp" type="checkbox" name="whatsapp" value="1" {{ old('whatsapp') ? ' checked':'' }}>
                                   @lang('auth.whatsapp')
                                 </label>
 

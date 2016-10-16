@@ -13,7 +13,9 @@ class DatabaseSeeder extends Seeder
     {
       DB::table('users')->insert([
           'group_id' => 10,
-          'department_id' => '1',
+          'department_id' => 1,
+          'grade' => 3,
+          'gender' => 1,
           'student_number' => '20130601026',
           'name' => 'Furkan Kavlak',
           'email' => 'furkan@kavlak.me',
