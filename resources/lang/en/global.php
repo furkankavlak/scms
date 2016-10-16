@@ -23,6 +23,9 @@ return [
     'date' => 'Date',
     'place' => 'Place',
 
+    'event' => 'Event',
+    'events' => 'Events',
+
     'error' => 'Error',
     'membership_error' => '',
 

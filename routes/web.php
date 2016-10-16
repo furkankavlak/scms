@@ -48,6 +48,19 @@ Route::group(['middleware' => ['auth', 'admin']], function () {
     Route::post('management/event/edit/{id}', 'EventController@update');
     Route::get('management/event/delete/{id}', 'EventController@delete');
 
+    Route::get('management/gallery/list', 'GalleryController@all');
+    Route::get('management/gallery/show/{id}', 'GalleryController@show');
+    Route::get('management/gallery/add', 'GalleryController@add');
+    Route::post('management/gallery/add', 'GalleryController@store');
+    Route::get('management/gallery/edit/{id}', 'GalleryController@edit');
+    Route::post('management/gallery/edit/{id}', 'GalleryController@update');
+    Route::get('management/gallery/delete/{id}', 'GalleryController@delete');
+
+    Route::post('management/gallery/photo/add/{id}', 'GalleryController@addPhoto');
+    Route::get('management/gallery/photo/delete/{id}', 'GalleryController@deletePhoto');
+
+
+
 });
 
 

@@ -61,7 +61,7 @@ class User extends Authenticatable
 
     public function photo($size)
     {
-      return url('photos/'.$size.'/'.($this->photo ? $this->photo : 'default').'.jpg');
+      return url('photos/profile/'.$size.'/'.($this->photo ? $this->photo : 'default').'.jpg');
     }
 
     public function grade()

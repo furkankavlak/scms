@@ -89,6 +89,26 @@
                       </li>
                     </ul>
                 </li>
+                <li class="sub-menu">
+                    <a href="javascript:;" @if(Request::is('management/gallery*')) class="active" @endif >
+                        <i class="fa fa-users"></i>
+                        <span>@lang('admin.galleries')</span>
+                    </a>
+                    <ul class="sub">
+                      <li @if(Request::is('management/gallery/add')) class="active" @endif >
+                        <a href="{{ url('management/gallery/add') }}">
+                          <i class="fa fa-user-plus"></i>
+                          <span>@lang('admin.add_gallery')</span>
+                        </a>
+                      </li>
+                      <li @if(Request::is('management/gallery/list')) class="active" @endif >
+                        <a href="{{ url('management/gallery/list') }}">
+                          <i class="fa fa-users"></i>
+                          <span>@lang('admin.galleries')</span>
+                        </a>
+                      </li>
+                    </ul>
+                </li>
             </ul>
           </div>
         <!-- sidebar menu end-->

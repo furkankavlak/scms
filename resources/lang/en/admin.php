@@ -58,6 +58,24 @@ return [
     'end' => 'End',
     'description' => 'Description',
 
+    'gallery' => 'Gallery',
+    'galleries' => 'Galleries',
+    'add_gallery' => 'Add Gallery',
+    'edit_gallery' => 'Edit Gallery',
+    'gallery_name' => 'Gallery Name',
+    'gallery_slug' => 'Gallery Slug',
+    'gallery_event' => 'Event',
+    'gallery_added' => 'Gallery was added successfully.',
+    'gallery_edited' => 'Gallery was edited successfully.',
+    'gallery_deleted' => 'Gallery was deleted successfully.',
+
+    'photo' => 'Photo',
+    'photo_name' => 'Photo Name',
+    'photo_slug' => 'Photo Slug',
+    'upload_new_photo' => 'Upload New Photo',
+    'photo_added' => 'Photo was added successfully.',
+    'photo_deleted' => 'Photo was deleted successfully.',
+
 
     'logout' => 'Logout'
 
