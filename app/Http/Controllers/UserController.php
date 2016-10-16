@@ -45,4 +45,12 @@ class UserController extends Controller
 
       return back()->withMessage("Member rejected.")->with('color', 'warning');
     }
+
+    public function delete($id)
+    {
+      $user = User::find($id);
+      $user->delete();
+
+      return back()->withMessage("Member deleted.");
+    }
 }

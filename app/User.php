@@ -53,7 +53,8 @@ class User extends Authenticatable
       $groups = array(
         1 => 'Member',
         10 => 'Chairman of the Board',
-        11 => 'Member of the Board'
+        11 => 'Member of the Board',
+        99 => 'Old Member'
       );
       return $groups[$this->group_id];
     }

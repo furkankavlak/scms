@@ -55,7 +55,9 @@
         <li>
             <a href="{{ url('management/member/applications') }}">
                 <i class="fa fa-user-plus"></i>
+                @if( App\User::where('confirmed', 0)->count()>0 )
                 <span class="badge bg-warning">{{ App\User::where('confirmed', 0)->count() }}</span>
+                @endif
             </a>
         </li>
     </ul>

@@ -24,6 +24,11 @@ Route::group(['middleware' => ['auth', 'admin']], function () {
     Route::get('management/member/show/{id}', 'UserController@show');
     Route::get('management/member/confirm/{id}', 'UserController@confirm');
     Route::get('management/member/reject/{id}', 'UserController@reject');
+    Route::get('management/member/delete/{id}', 'UserController@delete');
+});
+
+
+Route::group(['middleware' => ['auth', 'member']], function () {
 });
 
 Auth::routes();
