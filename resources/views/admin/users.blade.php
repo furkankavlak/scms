@@ -52,9 +52,9 @@
                     <td>{{ $user->department->name }}</td>
                     <td>{{ $user->grade() }}</td>
                     <td class="icon-column">
-                      <a href="{{ url('management/member/show/'.$user->id) }}"><span rel="tooltip" title="Show" data-placement="bottom"><i class="icol-magnifier"></i></span></a>&nbsp;&nbsp;
-                      <a href="{{ url('management/member/edit/'.$user->id) }}"><span rel="tooltip" title="Edit" data-placement="bottom"><i class="icol-pencil"></i></span></a>&nbsp;&nbsp;
-                      <a href="{{ url('management/member/delete/'.$user->id) }}"><span rel="tooltip" title="Delete" data-placement="bottom"><i class="icol-cross"></i></span></a>
+                      <a href="{{ url('management/member/show/'.$user->id) }}"><span rel="tooltip" title="@lang('admin.show')" data-placement="bottom"><i class="icol-magnifier"></i></span></a>&nbsp;&nbsp;
+                      <a href="{{ url('management/member/edit/'.$user->id) }}"><span rel="tooltip" title="@lang('admin.edit')" data-placement="bottom"><i class="icol-pencil"></i></span></a>&nbsp;&nbsp;
+                      <a href="{{ url('management/member/delete/'.$user->id) }}"><span rel="tooltip" title="@lang('admin.delete')" data-placement="bottom"><i class="icol-cross"></i></span></a>
                     </td>
                   </tr>
                   @endforeach

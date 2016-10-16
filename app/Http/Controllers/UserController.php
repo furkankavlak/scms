@@ -10,6 +10,7 @@ use App\User;
 
 class UserController extends Controller
 {
+  
     public function all()
     {
       $users = User::where('confirmed', 1)->orderBy('id', 'asc')->get();

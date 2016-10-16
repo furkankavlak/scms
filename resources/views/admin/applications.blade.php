@@ -52,7 +52,7 @@
                     <td>{{ $user->department->name }}</td>
                     <td>{{ $user->grade() }}</td>
                     <td class="icon-column">
-                      <a href="{{ url('management/member/show/'.$user->id) }}"><span rel="tooltip" title="Show" data-placement="bottom"><i class="icol-magnifier"></i></span></a>
+                      <a href="{{ url('management/member/show/'.$user->id) }}"><span rel="tooltip" title="@lang('admin.show')" data-placement="bottom"><i class="icol-magnifier"></i></span></a>
                     </td>
                   </tr>
                   @endforeach

@@ -25,10 +25,12 @@ class DatabaseSeeder extends Seeder
           'whatsapp' => 1,
       ]);
       DB::table('departments')->insert([
-          'name' => 'Software Engineering'
+          'name' => 'Software Engineering',
+          'slug' => 'software-engineering'
       ]);
       DB::table('teams')->insert([
-          'name' => 'Organisation'
+          'name' => 'Organisation',
+          'slug' => 'organisation'
       ]);
     }
 }

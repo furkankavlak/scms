@@ -29,6 +29,46 @@
                       </li>
                     </ul>
                 </li>
+                <li class="sub-menu">
+                    <a href="javascript:;" @if(Request::is('management/team*')) class="active" @endif >
+                        <i class="fa fa-users"></i>
+                        <span>@lang('admin.teams')</span>
+                    </a>
+                    <ul class="sub">
+                      <li @if(Request::is('management/team/add')) class="active" @endif >
+                        <a href="{{ url('management/team/add') }}">
+                          <i class="fa fa-user-plus"></i>
+                          <span>@lang('admin.add_team')</span>
+                        </a>
+                      </li>
+                      <li @if(Request::is('management/team/list')) class="active" @endif >
+                        <a href="{{ url('management/team/list') }}">
+                          <i class="fa fa-users"></i>
+                          <span>@lang('admin.teams_list')</span>
+                        </a>
+                      </li>
+                    </ul>
+                </li>
+                <li class="sub-menu">
+                    <a href="javascript:;" @if(Request::is('management/department*')) class="active" @endif >
+                        <i class="fa fa-users"></i>
+                        <span>@lang('admin.departments')</span>
+                    </a>
+                    <ul class="sub">
+                      <li @if(Request::is('management/department/add')) class="active" @endif >
+                        <a href="{{ url('management/department/add') }}">
+                          <i class="fa fa-user-plus"></i>
+                          <span>@lang('admin.add_department')</span>
+                        </a>
+                      </li>
+                      <li @if(Request::is('management/department/list')) class="active" @endif >
+                        <a href="{{ url('management/department/list') }}">
+                          <i class="fa fa-users"></i>
+                          <span>@lang('admin.departments_list')</span>
+                        </a>
+                      </li>
+                    </ul>
+                </li>
             </ul>
           </div>
         <!-- sidebar menu end-->

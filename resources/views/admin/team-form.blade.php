@@ -1,0 +1,79 @@
+@extends('layouts.admin.master')
+
+@section('content')
+<div class="row">
+    <div class="col-lg-12">
+        <section class="panel">
+            <header class="panel-heading">
+                {{ isset($title) ? $title:'' }}
+            </header>
+            <div class="panel-body">
+                <div class="form">
+  									@if (Session::has('message'))
+  									<div class="flash alert-success">
+  											<p class="panel-body">
+  													{{ Session::get('message') }}
+  											</p>
+  									</div>
+  									@elseif (Session::has('error'))
+  									<div class="flash alert-danger">
+  											<p class="panel-body">
+  													{{ Session::get('error') }}
+  											</p>
+  									</div>
+  									@endif
+                    <form class="form-horizontal" id="team-form" method="post">
+                        {{ csrf_field() }}
+                        <div class="form-group ">
+                            <label for="name" class="control-label col-lg-3">@lang('admin.team_name')</label>
+                            <div class="col-lg-6">
+                                <input class="form-control " id="name" name="name" type="text" minlength="3" value="{{ isset($team) ? $team->name : old('name') }}" required />
+                                @if ($errors->has('name'))
+                                    <div class="alert alert-block alert-danger fade in">
+                                        <strong>{{ $errors->first('name') }}</strong>
+                                    </div>
+                                @endif
+                            </div>
+                        </div>
+                        <div class="form-group ">
+                            <label for="slug" class="control-label col-lg-3">@lang('admin.team_slug')</label>
+                            <div class="col-lg-6">
+                                <input class="form-control " id="slug" name="slug" type="text" minlength="3" value="{{ isset($team) ? $team->slug : old('slug') }}" required />
+                                @if ($errors->has('slug'))
+                                    <div class="alert alert-block alert-danger fade in">
+                                        <strong>{{ $errors->first('slug') }}</strong>
+                                    </div>
+                                @endif
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-lg-offset-3 col-lg-6">
+                                <button class="btn btn-primary" type="submit">Kaydet</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </section>
+    </div>
+</div>
+@endsection
+
+@section('script')
+<script type="text/javascript" src="{{ asset('bucket/js/jquery.validate.min.js') }}"></script>
+<script type="text/javascript">
+  $("#team-form").validate();
+  function slugify(text){
+    return text.toString().toLowerCase()
+      .replace(/\s+/g, '-')           // Replace spaces with -
+      .replace(/[^\w\-]+/g, '')       // Remove all non-word chars
+      .replace(/\-\-+/g, '-')         // Replace multiple - with single -
+      .replace(/^-+/, '')             // Trim - from start of text
+      .replace(/-+$/, '');            // Trim - from end of text
+  }
+  $("#name").keyup(function(){
+    $("#slug").val(slugify($(this).val()));
+  });
+</script>
+@endsection

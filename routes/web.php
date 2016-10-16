@@ -19,12 +19,28 @@ Route::get('/', function () { return view('home'); });
 
 Route::group(['middleware' => ['auth', 'admin']], function () {
     Route::get('management', 'AdminController@home');
+
     Route::get('management/member/list', 'UserController@all');
     Route::get('management/member/applications', 'UserController@applications');
     Route::get('management/member/show/{id}', 'UserController@show');
     Route::get('management/member/confirm/{id}', 'UserController@confirm');
     Route::get('management/member/reject/{id}', 'UserController@reject');
     Route::get('management/member/delete/{id}', 'UserController@delete');
+
+    Route::get('management/team/list', 'TeamController@all');
+    Route::get('management/team/add', 'TeamController@add');
+    Route::post('management/team/add', 'TeamController@store');
+    Route::get('management/team/edit/{id}', 'TeamController@edit');
+    Route::post('management/team/edit/{id}', 'TeamController@update');
+    Route::get('management/team/delete/{id}', 'TeamController@delete');
+
+    Route::get('management/department/list', 'DepartmentController@all');
+    Route::get('management/department/add', 'DepartmentController@add');
+    Route::post('management/department/add', 'DepartmentController@store');
+    Route::get('management/department/edit/{id}', 'DepartmentController@edit');
+    Route::post('management/department/edit/{id}', 'DepartmentController@update');
+    Route::get('management/department/delete/{id}', 'DepartmentController@delete');
+
 });
 
 
