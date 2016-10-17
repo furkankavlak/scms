@@ -77,6 +77,8 @@ return [
     'photo_deleted' => 'Photo was deleted successfully.',
 
 
+    'delete_confirm' => 'Are you sure you want to delete this item?',
+    
     'logout' => 'Logout'
 
 

@@ -32,7 +32,7 @@
                       <img src="{{ $photo->photo('small') }}" alt="" />
                       <p></p>
                       <a target="_blank" href="{{ $photo->photo('big') }}" class="btn btn-white btn-sm"><i class="fa fa-arrows-alt"></i></a>
-                      <a onclick="deleteItem(54129);" class="btn btn-danger btn-sm pull-right"><i class="fa fa-trash-o"></i></a>
+                      <a href="{{ url('management/gallery/photo/delete/'.$photo->id) }}" onclick="return confirm('@lang('admin.delete_confirm')');" class="btn btn-danger btn-sm pull-right"><i class="fa fa-trash-o"></i></a>
                   </div>
                   @endforeach
               </div>
@@ -120,15 +120,5 @@
   $("#name").keyup(function(){
     $("#slug").val(slugify($(this).val()));
   });
-
-  function deleteItem(id){
-    if (confirm('İçeriği silmek istediğinize emin misiniz?')) {
-      $.post("ajax/icerik-sil.php", {id:id}, "json")
-      .success(function(result){
-        if(result.success)
-          $("#item-"+id).fadeOut(500, function(){ $(this).remove();});
-      });
-    }
-  }
 </script>
 @endsection

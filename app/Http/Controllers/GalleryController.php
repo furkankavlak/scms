@@ -138,4 +138,13 @@ class GalleryController extends Controller
 
       return back()->withMessage(trans('admin.photo_added'));
     }
+
+    public function deletePhoto($id)
+    {
+      $photo= Photo::find($id);
+      $photo->delete();
+
+      return back()->withMessage(trans('admin.photo_deleted'));
+
+    }
 }

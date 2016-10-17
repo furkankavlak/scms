@@ -43,8 +43,9 @@
                     <td>{{ $gallery->name }}</td>
                     <td>{{ $gallery->event ? $gallery->event->name : '-' }}</td>
                     <td class="icon-column">
+                      <a href="{{ url('management/gallery/show/'.$gallery->id) }}"><span rel="tooltip" title="@lang('admin.show')" data-placement="bottom"><i class="icol-magnifier"></i></span></a>&nbsp;&nbsp;
                       <a href="{{ url('management/gallery/edit/'.$gallery->id) }}"><span rel="tooltip" title="@lang('admin.edit')" data-placement="bottom"><i class="icol-pencil"></i></span></a>&nbsp;&nbsp;
-                      <a href="{{ url('management/gallery/delete/'.$gallery->id) }}"><span rel="tooltip" title="@lang('admin.delete')" data-placement="bottom"><i class="icol-cross"></i></span></a>
+                      <a href="{{ url('management/gallery/delete/'.$gallery->id) }}" onclick="return confirm('@lang('admin.delete_confirm')');"><span rel="tooltip" title="@lang('admin.delete')" data-placement="bottom"><i class="icol-cross"></i></span></a>
                     </td>
                   </tr>
                   @endforeach

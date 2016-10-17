@@ -18,9 +18,9 @@
     <link href="{{ asset('bucket/css/bootstrap-reset.css') }}" rel="stylesheet">
     <link href="{{ asset('bucket/font-awesome/css/font-awesome.css') }}" rel="stylesheet">
     <!-- Custom styles for this template -->
-    <link href="{{ asset('bucket/css/dianaparis.css') }}" rel="stylesheet">
     <link href="{{ asset('bucket/css/style.css') }}" rel="stylesheet">
     <link href="{{ asset('bucket/css/style-responsive.css') }}" rel="stylesheet"/>
+    <link href="{{ asset('bucket/css/custom.css') }}" rel="stylesheet">
 
     @yield('style')
 
@@ -40,8 +40,8 @@
 <!--logo start-->
 <div class="brand">
 
-    <a href="{{ url('admin') }}" class="logo">
-      {{ config('app.name') }}
+    <a href="{{ url('management') }}" class="logo">
+        {{ config('app.name') }}
     </a>
     <div class="sidebar-toggle-box">
         <div class="fa fa-bars"></div>
