@@ -23,6 +23,8 @@ Route::group(['middleware' => ['auth', 'admin']], function () {
     Route::get('management/member/list', 'UserController@all');
     Route::get('management/member/applications', 'UserController@applications');
     Route::get('management/member/show/{id}', 'UserController@show');
+    Route::get('management/member/edit/{id}', 'UserController@edit');
+    Route::post('management/member/edit/{id}', 'UserController@update');
     Route::get('management/member/confirm/{id}', 'UserController@confirm');
     Route::get('management/member/reject/{id}', 'UserController@reject');
     Route::get('management/member/delete/{id}', 'UserController@delete');

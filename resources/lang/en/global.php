@@ -29,5 +29,8 @@ return [
     'error' => 'Error',
     'membership_error' => '',
 
+    'male' => 'Male',
+    'female' => 'Female',
+
 
 ];

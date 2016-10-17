@@ -49,7 +49,9 @@ class RegisterController extends Controller
     {
         return Validator::make($data, [
             'department' => 'required|integer',
-            'student_number' => 'required|integer',
+            'student_number' => 'required|integer|unique:users',
+            'grade' => 'required|integer',
+            'gender' => 'required|integer|min:1',
             'name' => 'required|max:255',
             'email' => 'required|email|max:255|unique:users',
             'password' => 'required|min:6|confirmed',
@@ -73,6 +75,8 @@ class RegisterController extends Controller
         return User::create([
             'department_id' => $data['department'],
             'student_number' => $data['student_number'],
+            'grade' => intval($data['grade']),
+            'gender' => intval($data['gender']),
             'name' => $data['name'],
             'email' => $data['email'],
             'password' => bcrypt($data['password']),

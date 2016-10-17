@@ -61,7 +61,7 @@
               <dd>{{ $user->email }}</dd>
 
               <dt>Website</dt>
-              <dd>{{ $user->website }}</dd>
+              <dd><a href="{{ $user->website }}">{{ $user->website }}</a></dd>
 
               <dt>Bio</dt>
               <dd>{{ $user->bio }}</dd>

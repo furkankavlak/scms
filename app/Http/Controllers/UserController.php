@@ -8,9 +8,11 @@ use App\Http\Requests;
 
 use App\User;
 
+use Validator;
+
 class UserController extends Controller
 {
-  
+
     public function all()
     {
       $users = User::where('confirmed', 1)->orderBy('id', 'asc')->get();
@@ -29,13 +31,64 @@ class UserController extends Controller
       return view('admin.user')->with('user', $user)->with('title', $user->name);
     }
 
+    public function edit($id)
+    {
+      $user = User::find($id);
+      return view('admin.user-form')->with('user', $user)->with('title', trans('admin.edit_member'));
+    }
+
+    public function update(Request $request, $id)
+    {
+      $validator = Validator::make($request->all(), [
+        'group' => 'required|integer|min:1',
+        'team' => 'required|integer',
+        'department' => 'required|integer|min:1',
+        'student_number' => 'required|integer',
+        'grade' => 'required|integer',
+        'gender' => 'required|integer|min:1',
+        'name' => 'required|max:255',
+        'email' => 'required|email|max:255',
+        'phone' => 'required',
+        'birthday' => 'required|date',
+        'website' => 'url'
+      ]);
+
+      if ($validator->fails()) {
+        return back()->withErrors($validator)->withInput();
+      }
+
+      $user = User::find($id);
+      if(!$user) abort(404);
+
+      $whatsapp = $request->get('whatsapp')==1 ? 1 : 0;
+
+      $user->group_id = trim($request->get('group'));
+      $user->team_id = trim($request->get('team'));
+      $user->department_id = trim($request->get('department'));
+      $user->student_number = trim($request->get('student_number'));
+      $user->grade = trim($request->get('grade'));
+      $user->gender = trim($request->get('gender'));
+      $user->name = trim($request->get('name'));
+      $user->email = trim($request->get('email'));
+      $user->phone = trim($request->get('phone'));
+      $user->email = trim($request->get('email'));
+      $user->website = trim($request->get('website'));
+      $user->bio = trim($request->get('bio'));
+      $user->whatsapp = $whatsapp;
+
+      $user->save();
+
+      return back()->withMessage(trans('admin.member_edited'));
+
+    }
+
     public function confirm($id)
     {
       $user = User::find($id);
       $user->confirmed = 1;
       $user->save();
 
-      return back()->withMessage("Member confirmed.")->with('color', 'success');
+      return back()->withMessage(trans('admin.member_confirmed'))->with('color', 'success');
     }
 
     public function reject($id)
@@ -44,7 +97,7 @@ class UserController extends Controller
       $user->confirmed = 2;
       $user->save();
 
-      return back()->withMessage("Member rejected.")->with('color', 'warning');
+      return back()->withMessage(trans('admin.member_rejected'))->with('color', 'warning');
     }
 
     public function delete($id)
@@ -52,6 +105,6 @@ class UserController extends Controller
       $user = User::find($id);
       $user->delete();
 
-      return back()->withMessage("Member deleted.");
+      return back()->withMessage(trans('admin.member_deleted'));
     }
 }

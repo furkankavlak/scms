@@ -57,22 +57,37 @@
                             </div>
                         </div>
 
-                        <div class="form-group{{ $errors->has('class') ? ' has-error' : '' }}">
-                            <label for="class" class="col-md-4 control-label">@lang('auth.grade')</label>
+                        <div class="form-group{{ $errors->has('grade') ? ' has-error' : '' }}">
+                            <label for="grade" class="col-md-4 control-label">@lang('auth.grade')</label>
 
                             <div class="col-md-6">
-                                <select class="form-control" name="class">
-                                  <option value="0">Prep Student</option>
-                                  <option value="1">1st</option>
-                                  <option value="2">2nd</option>
-                                  <option value="3">3rd</option>
-                                  <option value="4">4th</option>
-                                  <option value="5">Graduated</option>
+                                <select class="form-control" name="grade">
+                                  @foreach(App\User::getGrades() as $key => $grade)
+                                  <option value="{{ $key }}"{{ $key==old('grade') ? ' selected':'' }}>{{ $grade }}</option>
+                                  @endforeach
                                 </select>
 
-                                @if ($errors->has('class'))
+                                @if ($errors->has('grade'))
                                     <span class="help-block">
-                                        <strong>{{ $errors->first('class') }}</strong>
+                                        <strong>{{ $errors->first('grade') }}</strong>
+                                    </span>
+                                @endif
+                            </div>
+                        </div>
+
+                        <div class="form-group{{ $errors->has('gender') ? ' has-error' : '' }}">
+                            <label for="gender" class="col-md-4 control-label">@lang('auth.gender')</label>
+
+                            <div class="col-md-6">
+                                <select class="form-control" name="gender">
+                                  @foreach(App\User::getGenders() as $key => $gender)
+                                  <option value="{{ $key }}"{{ $key==old('gender') ? ' selected':'' }}>{{ $gender }}</option>
+                                  @endforeach
+                                </select>
+
+                                @if ($errors->has('gender'))
+                                    <span class="help-block">
+                                        <strong>{{ $errors->first('gender') }}</strong>
                                     </span>
                                 @endif
                             </div>

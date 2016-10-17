@@ -20,8 +20,13 @@ return [
 
     'members' => 'Members',
     'member_list' => 'Member List',
+    'edit_member' => 'Edit Member',
     'member_confirmation' => 'Member Confirmation',
     'applications' => 'Applications',
+    'member_edited' => 'Member was edited successfully.',
+    'member_confirmed' => 'Member confirmed successfully.',
+    'member_rejected' => 'Member rejected successfully.',
+    'member_deleted' => 'Team was deleted successfully.',
 
     'teams' => 'Teams',
     'add_team' => 'Add Team',
@@ -78,7 +83,7 @@ return [
 
 
     'delete_confirm' => 'Are you sure you want to delete this item?',
-    
+
     'logout' => 'Logout'
 
 

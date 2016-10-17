@@ -17,8 +17,11 @@ return [
     'throttle' => 'Too many login attempts. Please try again in :seconds seconds.',
 
     'name' => 'Name Surname',
+    'team' => 'Team',
+    'member_group' => 'Member Group',
     'department' => 'Department',
     'grade' => 'Grade',
+    'gender' => 'Gender',
     'student_number' => 'Student Number',
     'email' => 'E-mail',
     'password' => 'Password',
@@ -26,6 +29,8 @@ return [
     'phone' => 'Phone Number',
     'birthday' => 'Birthday',
     'whatsapp' => 'Do you want to join our Whatsapp group?',
+
+    'no_team' => 'No Team',
 
     'register' => 'Register',
     'login' => 'Login',
