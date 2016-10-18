@@ -27,7 +27,7 @@ return [
     'member_edited' => 'Member was edited successfully.',
     'member_confirmed' => 'Member confirmed successfully.',
     'member_rejected' => 'Member rejected successfully.',
-    'member_deleted' => 'Team was deleted successfully.',
+    'member_deleted' => 'Member was deleted successfully.',
 
     'teams' => 'Teams',
     'add_team' => 'Add Team',
@@ -86,6 +86,17 @@ return [
     'upload_new_photo' => 'Upload New Photo',
     'photo_added' => 'Photo was added successfully.',
     'photo_deleted' => 'Photo was deleted successfully.',
+
+    'announcements' => 'Announcements',
+    'add_announcement' => 'Add Announcement',
+    'edit_announcement' => 'Edit Announcement',
+    'announcements_list' => 'Announcements List',
+    'announcement_title' => 'Announcement Title',
+    'announcement_slug' => 'Announcement Slug',
+    'announcement_content' => 'Announcement Content',
+    'announcement_added' => 'Announcement was added successfully.',
+    'announcement_edited' => 'Announcement was edited successfully.',
+    'announcement_deleted' => 'Announcement was deleted successfully.',
 
 
     'delete_confirm' => 'Are you sure you want to delete this item?',

@@ -109,6 +109,26 @@
                       </li>
                     </ul>
                 </li>
+                <li class="sub-menu">
+                    <a href="javascript:;" @if(Request::is('management/announcement*')) class="active" @endif >
+                        <i class="fa fa-bullhorn"></i>
+                        <span>@lang('admin.announcements')</span>
+                    </a>
+                    <ul class="sub">
+                      <li @if(Request::is('management/announcement/add')) class="active" @endif >
+                        <a href="{{ url('management/announcement/add') }}">
+                          <i class="fa fa-plus"></i>
+                          <span>@lang('admin.add_announcement')</span>
+                        </a>
+                      </li>
+                      <li @if(Request::is('management/announcement/list')) class="active" @endif >
+                        <a href="{{ url('management/announcement/list') }}">
+                          <i class="fa fa-list"></i>
+                          <span>@lang('admin.announcements')</span>
+                        </a>
+                      </li>
+                    </ul>
+                </li>
             </ul>
           </div>
         <!-- sidebar menu end-->

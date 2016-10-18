@@ -18,11 +18,14 @@ return [
     'edit' => 'Edit',
     'delete' => 'Delete',
     'save' => 'Save',
+    'submit' => 'Submit',
 
     'name' => 'Name',
     'date' => 'Date',
     'place' => 'Place',
     'organizer' => 'Organizer',
+    'author' => 'Author',
+    'title' => 'Title',
 
     'event' => 'Event',
     'events' => 'Events',

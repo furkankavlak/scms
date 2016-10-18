@@ -12,7 +12,6 @@ use Validator;
 
 class TeamController extends Controller
 {
-
     public function all()
     {
       $teams = Team::orderBy('id', 'asc')->get();
