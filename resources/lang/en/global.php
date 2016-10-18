@@ -33,5 +33,7 @@ return [
     'male' => 'Male',
     'female' => 'Female',
 
+    'dd_mm_yyyy' => 'dd/mm/yyyy',
+
 
 ];

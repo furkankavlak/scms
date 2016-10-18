@@ -8,6 +8,7 @@ use App\Http\Requests;
 
 use App\User;
 
+use Carbon\Carbon;
 use Validator;
 
 class UserController extends Controller
@@ -49,7 +50,7 @@ class UserController extends Controller
         'name' => 'required|max:255',
         'email' => 'required|email|max:255',
         'phone' => 'required',
-        'birthday' => 'required|date',
+        'birthday' => 'required|date_format:d/m/Y',
         'website' => 'url'
       ]);
 
@@ -68,6 +69,7 @@ class UserController extends Controller
       $user->student_number = trim($request->get('student_number'));
       $user->grade = trim($request->get('grade'));
       $user->gender = trim($request->get('gender'));
+      $user->birthday = Carbon::createFromFormat('d/m/Y', $request->get('birthday'));
       $user->name = trim($request->get('name'));
       $user->email = trim($request->get('email'));
       $user->phone = trim($request->get('phone'));

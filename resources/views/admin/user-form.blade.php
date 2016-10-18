@@ -150,7 +150,7 @@
                             <label for="birthday" class="col-md-4 control-label">@lang('auth.birthday')</label>
 
                             <div class="col-md-6">
-                                <input id="birthday" type="text" class="form-control" name="birthday" value="{{ $user->birthday }}" required>
+                                <input id="birthday" placeholder="@lang('global.dd_mm_yyyy')" data-mask="99/99/9999" onclick="this.select();" type="text" class="form-control" name="birthday" value="{{ date('d/m/Y', strtotime($user->birthday)) }}" required>
 
                                 @if ($errors->has('birthday'))
                                     <span class="help-block">
@@ -247,6 +247,7 @@
 @endsection
 
 @section('script')
+<script type="text/javascript" src="{{ asset('bucket/js/bootstrap-inputmask/bootstrap-inputmask.min.js') }}"></script>
 <script type="text/javascript" src="{{ asset('bucket/js/jquery.validate.min.js') }}"></script>
 <script type="text/javascript">
   $("#user-form").validate();
