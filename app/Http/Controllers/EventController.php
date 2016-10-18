@@ -74,6 +74,8 @@ class EventController extends Controller
     public function edit($id)
     {
       $event = Event::find($id);
+      if(!$event) abort(404);
+
       return view('admin.event-form')->with('event', $event)->with('title', trans('admin.edit_event'));
     }
 

@@ -29,12 +29,16 @@ class UserController extends Controller
     public function show($id)
     {
       $user = User::find($id);
+      if(!$user) abort(404);
+      
       return view('admin.user')->with('user', $user)->with('title', $user->name);
     }
 
     public function edit($id)
     {
       $user = User::find($id);
+      if(!$user) abort(404);
+
       return view('admin.user-form')->with('user', $user)->with('title', trans('admin.edit_member'));
     }
 

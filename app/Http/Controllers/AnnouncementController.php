@@ -27,6 +27,8 @@ class AnnouncementController extends Controller
     public function show($id)
     {
       $announcement = Announcement::find($id);
+      if(!$announcement) abort(404);
+
       return view('admin.announcement')->with('announcement', $announcement)->with('title', $announcement->title);
     }
 
@@ -56,6 +58,8 @@ class AnnouncementController extends Controller
     public function edit($id)
     {
       $announcement = Announcement::find($id);
+      if(!$announcement) abort(404);
+      
       return view('admin.announcement-form')->with('announcement', $announcement)->with('title', trans('admin.edit_announcement'));
     }
 

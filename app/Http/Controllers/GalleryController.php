@@ -29,6 +29,8 @@ class GalleryController extends Controller
     public function show($id)
     {
       $gallery = Gallery::find($id);
+      if(!$gallery) abort(404);
+
       return view('admin.gallery')->with('gallery', $gallery)->with('title', $gallery->name);
     }
 
@@ -56,6 +58,8 @@ class GalleryController extends Controller
     public function edit($id)
     {
       $gallery = Gallery::find($id);
+      if(!$gallery) abort(404);
+      
       return view('admin.gallery-form')->with('gallery', $gallery)->with('title', trans('admin.edit_gallery'));
     }
 

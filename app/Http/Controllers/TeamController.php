@@ -46,6 +46,8 @@ class TeamController extends Controller
     public function edit($id)
     {
       $team = Team::find($id);
+      if(!$team) abort(404);
+
       return view('admin.team-form')->with('team', $team)->with('title', trans('admin.edit_team'));
     }
 

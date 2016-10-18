@@ -47,6 +47,8 @@ class DepartmentController extends Controller
     public function edit($id)
     {
       $department = Department::find($id);
+      if(!$department) abort(404);
+
       return view('admin.department-form')->with('department', $department)->with('title', trans('admin.edit_department'));
     }
 
