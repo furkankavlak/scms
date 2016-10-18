@@ -3,8 +3,17 @@
     background:#8ebf4e !important;
 }
 
-
+/*ul.sidebar-menu li ul.sub li a, ul.sidebar-menu li a{ color: #fff }*/
 ul.sidebar-menu li ul.sub li a:hover,ul.sidebar-menu li ul.sub li.active a ,ul.sidebar-menu li a.active, ul.sidebar-menu li a:hover, ul.sidebar-menu li a:focus,ul.sidebar-menu li a.active i,ul.sidebar-menu li a:hover i,ul.sidebar-menu li a:focus i{
     color: #8ebf4e
 }
 
+.btn-primary
+{background-color: #8ebf4e;border-color: #8ebf4e;}
+.btn-primary:hover,.btn-primary:focus,.btn-primary.focus,.btn-primary:active,.btn-primary.active,.open > .dropdown-toggle.btn-primary, .paginate_button.active>a
+{background-color: #88b74b !important;border-color: #88b24b !important;}
+.btn-primary.disabled,.btn-primary[disabled],fieldset[disabled] .btn-primary,.btn-primary.disabled:hover,.btn-primary[disabled]:hover,fieldset[disabled] .btn-primary:hover,.btn-primary.disabled:focus,
+.btn-primary[disabled]:focus,fieldset[disabled] .btn-primary:focus,.btn-primary.disabled.focus,.btn-primary[disabled].focus,fieldset[disabled] .btn-primary.focus,.btn-primary.disabled:active,.btn-primary[disabled]:active,fieldset[disabled] .btn-primary:active,.btn-primary.disabled.active,.btn-primary[disabled].active,fieldset[disabled] .btn-primary.active
+{background-color: #88b74b;border-color: #88b24b;}
+.btn-primary .badge
+{color: #8ebf4e;}

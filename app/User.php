@@ -24,7 +24,21 @@ class User extends Authenticatable
      * @var array
      */
     protected $fillable = [
-        'group_id', 'team_id', 'department_id', 'grade', 'gender', 'student_number', 'name', 'email', 'phone', 'birthday', 'photo', 'bio', 'website', 'password', 'whatsapp',
+        'group_id',
+        'team_id',
+        'department_id',
+        'grade',
+        'gender',
+        'student_number',
+        'name',
+        'email',
+        'phone',
+        'birthday',
+        'photo',
+        'bio',
+        'website',
+        'password',
+        'whatsapp',
     ];
 
     /**
@@ -33,7 +47,8 @@ class User extends Authenticatable
      * @var array
      */
     protected $hidden = [
-        'password', 'remember_token',
+        'password',
+        'remember_token',
     ];
 
 
@@ -43,7 +58,7 @@ class User extends Authenticatable
      *
      * @var array
      */
-    public static $groups = array(
+    private static $groups = array(
       1 => 'Member',
       10 => 'Chairman of the Board',
       11 => 'Member of the Board',
@@ -56,7 +71,7 @@ class User extends Authenticatable
      *
      * @var array
      */
-    public static $grades = array(
+    private static $grades = array(
         0 => 'Prep Student',
         1 => '1st',
         2 => '2nd',
@@ -71,7 +86,7 @@ class User extends Authenticatable
        *
        * @var array
        */
-    public static $genders = array(
+    private static $genders = array(
       1 => 'Male',
       2 => 'Female'
     );

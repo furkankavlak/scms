@@ -21,6 +21,7 @@
     <link href="{{ asset('bucket/css/style.css') }}" rel="stylesheet">
     <link href="{{ asset('bucket/css/style-responsive.css') }}" rel="stylesheet"/>
     <link href="{{ asset('bucket/css/custom.css') }}" rel="stylesheet">
+    <link href="{{ asset('bucket/css/green-theme.css') }}" rel="stylesheet">
 
     @yield('style')
 

@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\Http\Requests;
 
 use App\Event;
+use App\Organizer;
 
 use Carbon\Carbon;
 use Validator;
@@ -29,11 +30,28 @@ class EventController extends Controller
     {
       $validator = Validator::make($request->all(), [
         'name' => 'required|min:3',
-        'slug' => 'required|min:3'
+        'slug' => 'required|min:3',
+        'start' => 'required|date_format:d/m/Y H:i',
+        'end' => 'required|date_format:d/m/Y H:i',
+        'place' => 'required|min:3',
+        'link' => 'url',
+        'organizer' => 'required_without:other_organizer',
+        'other_organizer' => 'min:2|unique:organizers,name|required_without:organizer|required_if:organizer,other',
       ]);
 
       if ($validator->fails()) {
         return back()->withErrors($validator)->withInput();
+      }
+
+      if(intval($request->get('organizer'))>0){
+        $organizer_id = intval($request->get('organizer'));
+      } elseif(intval($request->get('organizer'))=='other' && trim($request->get('other_organizer'))!=''){
+        $organizer = new Organizer();
+        $organizer->name = trim($request->get('other_organizer'));
+        $organizer->save();
+        $organizer_id = $organizer->id;
+      } else {
+        $organizer_id = 0;
       }
 
       $event = new Event();
@@ -44,6 +62,9 @@ class EventController extends Controller
       $event->place = trim($request->get('place'));
       $event->address = trim($request->get('address'));
       $event->description = trim($request->get('description'));
+      $event->link = trim($request->get('link'));
+      $event->price = doubleval(str_replace(',', '.', $request->get('price')));
+      $event->organizer_id = $organizer_id;
       $event->save();
 
       return back()->withMessage(trans('admin.event_added'));
@@ -60,7 +81,13 @@ class EventController extends Controller
     {
       $validator = Validator::make($request->all(), [
         'name' => 'required|min:3',
-        'slug' => 'required|min:3'
+        'slug' => 'required|min:3',
+        'start' => 'required|date_format:d/m/Y H:i',
+        'end' => 'required|date_format:d/m/Y H:i',
+        'place' => 'required|min:3',
+        'link' => 'url',
+        'organizer' => 'required_without:other_organizer',
+        'other_organizer' => 'min:2|unique:organizers,name|required_without:organizer|required_if:organizer,other',
       ]);
 
       if ($validator->fails()) {
@@ -70,6 +97,17 @@ class EventController extends Controller
       $event = Event::find($id);
       if(!$event) abort(404);
 
+      if(intval($request->get('organizer'))>0){
+        $organizer_id = intval($request->get('organizer'));
+      } elseif(intval($request->get('organizer'))=='other' && trim($request->get('other_organizer'))!=''){
+        $organizer = new Organizer();
+        $organizer->name = trim($request->get('other_organizer'));
+        $organizer->save();
+        $organizer_id = $organizer->id;
+      } else {
+        $organizer_id = 0;
+      }
+
       $event->name = trim($request->get('name'));
       $event->slug = trim($request->get('slug'));
       $event->start_at = Carbon::createFromFormat('d/m/Y H:i', trim($request->get('start')));
@@ -77,6 +115,9 @@ class EventController extends Controller
       $event->place = trim($request->get('place'));
       $event->address = trim($request->get('address'));
       $event->description = trim($request->get('description'));
+      $event->link = trim($request->get('link'));
+      $event->price = doubleval(str_replace(',', '.', $request->get('price')));
+      $event->organizer_id = $organizer_id;
       $event->save();
 
       return back()->withMessage(trans('admin.event_edited'));

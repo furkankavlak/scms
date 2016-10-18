@@ -22,7 +22,7 @@ class UserController extends Controller
     public function applications()
     {
       $users = User::where('confirmed', 0)->orderBy('id', 'asc')->get();
-      return view('admin.applications')->with('users', $users)->with('title', trans('admin.applications'));
+      return view('admin.users')->with('users', $users)->with('title', trans('admin.applications'));
     }
 
     public function show($id)

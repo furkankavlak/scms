@@ -25,6 +25,6 @@ class Gallery extends Model
 
     public function photos()
     {
-      return $this->hasMany('App\Photo', 'gallery_id', 'id');
+      return $this->hasMany('App\Photo', 'gallery_id');
     }
 }

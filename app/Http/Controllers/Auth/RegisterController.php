@@ -2,10 +2,13 @@
 
 namespace App\Http\Controllers\Auth;
 
-use App\User;
-use Validator;
 use App\Http\Controllers\Controller;
 use Illuminate\Foundation\Auth\RegistersUsers;
+
+use App\User;
+
+use Carbon\Carbon;
+use Validator;
 
 class RegisterController extends Controller
 {
@@ -56,7 +59,7 @@ class RegisterController extends Controller
             'email' => 'required|email|max:255|unique:users',
             'password' => 'required|min:6|confirmed',
             'phone' => 'required',
-            'birthday' => 'required|date',
+            'birthday' => 'required|date_format:d/m/Y',
         ]);
     }
 
@@ -81,7 +84,7 @@ class RegisterController extends Controller
             'email' => $data['email'],
             'password' => bcrypt($data['password']),
             'phone' => $data['phone'],
-            'birthday' => $data['birthday'],
+            'birthday' => Carbon::createFromFormat('d/m/Y', $data['birthday']),
             'whatsapp' => $whatsapp,
         ]);
     }

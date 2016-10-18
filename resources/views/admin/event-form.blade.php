@@ -86,7 +86,7 @@
                         <div class="form-group ">
                             <label for="address" class="control-label col-lg-3">@lang('admin.address')</label>
                             <div class="col-lg-6">
-                                <input class="form-control " id="address" name="address" type="text" minlength="3" value="{{ isset($event) ? $event->address : old('address') }}" required />
+                                <input class="form-control " id="address" name="address" type="text" value="{{ isset($event) ? $event->address : old('address') }}" />
                                 @if ($errors->has('address'))
                                     <div class="alert alert-block alert-danger fade in">
                                         <strong>{{ $errors->first('address') }}</strong>
@@ -97,12 +97,61 @@
                         <div class="form-group ">
                             <label for="description" class="control-label col-lg-3">@lang('admin.description')</label>
                             <div class="col-lg-6">
-                                <textarea class="form-control " id="description" name="description" type="text" minlength="3" required>{{ isset($event) ? $event->description : old('description') }}</textarea>
+                                <textarea class="form-control " id="description" name="description" type="text">{{ isset($event) ? $event->description : old('description') }}</textarea>
                                 @if ($errors->has('description'))
                                     <div class="alert alert-block alert-danger fade in">
                                         <strong>{{ $errors->first('description') }}</strong>
                                     </div>
                                 @endif
+                            </div>
+                        </div>
+                        <div class="form-group ">
+                            <label for="link" class="control-label col-lg-3">@lang('admin.link')</label>
+                            <div class="col-lg-6">
+                                <input class="form-control " id="link" name="link" type="text" value="{{ isset($event) ? $event->link : old('link') }}" />
+                                @if ($errors->has('link'))
+                                    <div class="alert alert-block alert-danger fade in">
+                                        <strong>{{ $errors->first('link') }}</strong>
+                                    </div>
+                                @endif
+                            </div>
+                        </div>
+                        <div class="form-group ">
+                            <label for="price" class="control-label col-lg-3">@lang('admin.price')</label>
+                            <div class="col-lg-6">
+                              <div class="input-group m-bot15">
+                                  <input class="form-control " id="price" name="price" type="text" value="{{ isset($event) ? $event->price : old('price') }}" placeholder="@lang('admin.free')" />
+                                      <span class="input-group-addon">₺</span>
+                              </div>
+                                @if ($errors->has('price'))
+                                    <div class="alert alert-block alert-danger fade in">
+                                        <strong>{{ $errors->first('price') }}</strong>
+                                    </div>
+                                @endif
+                            </div>
+                        </div>
+                        <div class="form-group ">
+                            <label for="organizer" class="control-label col-lg-3">@lang('admin.organizer')</label>
+                            <div class="col-lg-6">
+                              <select class="form-control" id="organizer" name="organizer">
+                                <option value="" disabled selected>@lang('admin.choose')</option>
+                                @foreach(App\Organizer::all() as $organizer)
+                                <option value="{{ $organizer->id }}"{{ isset($event) ? ($organizer->id==$event->organizer_id ? ' selected':'') : ($organizer->id==old('organizer') ? ' selected':'') }}>{{ $organizer->name }}</option>
+                                @endforeach
+                                <option value="other"{{ old('organizer')=='other' ? ' selected':'' }}>@lang('admin.other')</option>
+                              </select>
+                              <input class="form-control" style="{{ isset($event) || old('organizer')!='other' ? 'display: none;':'' }}" id="other_organizer" name="other_organizer" type="text" value="{{ old('other_organizer') }}" placeholder="@lang('admin.other')" />
+
+                              @if ($errors->has('organizer'))
+                                  <div class="alert alert-block alert-danger fade in">
+                                      <strong>{{ $errors->first('organizer') }}</strong>
+                                  </div>
+                              @endif
+                              @if ($errors->has('other_organizer'))
+                                  <div class="alert alert-block alert-danger fade in">
+                                      <strong>{{ $errors->first('other_organizer') }}</strong>
+                                  </div>
+                              @endif
                             </div>
                         </div>
                         <div class="form-group">
@@ -124,6 +173,15 @@
 <script type="text/javascript" src="{{ asset('bucket/js/bootstrap-datetimepicker/js/bootstrap-datetimepicker.js') }}"></script>
 <script type="text/javascript">
   $("#event-form").validate();
+
+  $('#organizer').click(function(){
+    if($(this).val()=='other'){
+      $('#other_organizer').show();
+    } else {
+      $('#other_organizer').hide();
+    }
+  });
+
   $(".form_datetime").datetimepicker({format: 'dd/mm/yyyy hh:ii', autoclose: true});
 
   function slugify(text){

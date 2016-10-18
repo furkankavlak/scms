@@ -22,6 +22,7 @@ return [
     'name' => 'Name',
     'date' => 'Date',
     'place' => 'Place',
+    'organizer' => 'Organizer',
 
     'event' => 'Event',
     'events' => 'Events',

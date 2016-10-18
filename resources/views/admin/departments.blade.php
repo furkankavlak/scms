@@ -2,9 +2,8 @@
 
 @section('style')
 <!--dynamic table-->
-    <link href="{{ asset('bucket/js/advanced-datatable/css/demo_page.css') }}" rel="stylesheet" />
-    <link href="{{ asset('bucket/js/advanced-datatable/css/demo_table.css') }}" rel="stylesheet" />
-    <link rel="stylesheet" href="{{ asset('bucket/js/data-tables/DT_bootstrap.css') }}" />
+    <link href="{{ asset('bucket/js/datatables/jquery.dataTables.min.css') }}" rel="stylesheet" />
+    <link href="{{ asset('bucket/js/datatables/dataTables.material.min.css') }}" rel="stylesheet" />
     <link href="{{ asset('bucket/css/icons.css') }}" rel="stylesheet" />
 @endsection
 
@@ -61,8 +60,8 @@
 
 @section('script')
 <!--dynamic table-->
-<script type="text/javascript" language="javascript" src="{{ asset('bucket/js/advanced-datatable/js/jquery.dataTables.js') }}"></script>
-<script type="text/javascript" src="{{ asset('bucket/js/data-tables/DT_bootstrap.js') }}"></script>
+<script type="text/javascript" language="javascript" src="{{ asset('bucket/js/datatables/js/jquery.dataTables.min.js') }}"></script>
+<script type="text/javascript" language="javascript" src="{{ asset('bucket/js/datatables/js/dataTables.bootstrap.min.js') }}"></script>
 <!--script for this page-->
 <script type="text/javascript">
   $('table').dataTable();

@@ -16,5 +16,9 @@ class Event extends Model
      */
     protected $dates = ['deleted_at'];
 
-    
+
+    public function organizer()
+    {
+      return $this->hasOne('App\Organizer', 'id', 'organizer_id');
+    }
 }

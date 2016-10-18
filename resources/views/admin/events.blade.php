@@ -2,9 +2,8 @@
 
 @section('style')
 <!--dynamic table-->
-    <link href="{{ asset('bucket/js/advanced-datatable/css/demo_page.css') }}" rel="stylesheet" />
-    <link href="{{ asset('bucket/js/advanced-datatable/css/demo_table.css') }}" rel="stylesheet" />
-    <link rel="stylesheet" href="{{ asset('bucket/js/data-tables/DT_bootstrap.css') }}" />
+    <link href="{{ asset('bucket/js/datatables/jquery.dataTables.min.css') }}" rel="stylesheet" />
+    <link href="{{ asset('bucket/js/datatables/dataTables.material.min.css') }}" rel="stylesheet" />
     <link href="{{ asset('bucket/css/icons.css') }}" rel="stylesheet" />
 @endsection
 
@@ -40,6 +39,7 @@
                     <th>@lang('global.name')</th>
                     <th>@lang('global.date')</th>
                     <th>@lang('global.place')</th>
+                    <th>@lang('global.organizer')</th>
                     <th></th>
                   </tr>
                 </thead>
@@ -49,6 +49,7 @@
                     <td>{{ $event->name }}</td>
                     <td>{{ date('d/m/Y H:i', strtotime($event->start_at)) }}</td>
                     <td>{{ $event->place }}</td>
+                    <td>{{ $event->organizer->name }}</td>
                     <td class="icon-column">
                       <a href="{{ url('management/event/edit/'.$event->id) }}"><span rel="tooltip" title="@lang('admin.edit')" data-placement="bottom"><i class="icol-pencil"></i></span></a>&nbsp;&nbsp;
                       <a href="{{ url('management/event/delete/'.$event->id) }}" onclick="return confirm('@lang('admin.delete_confirm')');"><span rel="tooltip" title="@lang('admin.delete')" data-placement="bottom"><i class="icol-cross"></i></span></a>
@@ -65,8 +66,8 @@
 
 @section('script')
 <!--dynamic table-->
-<script type="text/javascript" language="javascript" src="{{ asset('bucket/js/advanced-datatable/js/jquery.dataTables.js') }}"></script>
-<script type="text/javascript" src="{{ asset('bucket/js/data-tables/DT_bootstrap.js') }}"></script>
+<script type="text/javascript" language="javascript" src="{{ asset('bucket/js/datatables/js/jquery.dataTables.min.js') }}"></script>
+<script type="text/javascript" language="javascript" src="{{ asset('bucket/js/datatables/js/dataTables.bootstrap.min.js') }}"></script>
 <!--script for this page-->
 <script type="text/javascript">
   $('table').dataTable();

@@ -16,7 +16,7 @@ class CreateUsersTable extends Migration
         Schema::create('users', function (Blueprint $table) {
             $table->increments('id');
             $table->tinyInteger('group_id')->default(1);
-            $table->tinyInteger('team_id')->nullable();
+            $table->tinyInteger('team_id')->default(0);
             $table->mediumInteger('department_id');
             $table->tinyInteger('grade')->nullable();
             $table->tinyInteger('gender')->nullable();

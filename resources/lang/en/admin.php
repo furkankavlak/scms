@@ -17,6 +17,7 @@ return [
     'show' => 'Show',
     'edit' => 'Edit',
     'delete' => 'Delete',
+    'choose' => 'Choose',
 
     'members' => 'Members',
     'member_list' => 'Member List',
@@ -62,6 +63,11 @@ return [
     'start' => 'Start',
     'end' => 'End',
     'description' => 'Description',
+    'price' => 'Price',
+    'free' => 'Free',
+    'link' => 'Link',
+    'organizer' => 'Organizer',
+    'other' => 'Other',
 
     'gallery' => 'Gallery',
     'galleries' => 'Galleries',
