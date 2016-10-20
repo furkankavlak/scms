@@ -4,7 +4,6 @@
 <!--dynamic table-->
     <link href="{{ asset('bucket/js/datatables/jquery.dataTables.min.css') }}" rel="stylesheet" />
     <link href="{{ asset('bucket/js/datatables/dataTables.material.min.css') }}" rel="stylesheet" />
-    <link href="{{ asset('bucket/css/icons.css') }}" rel="stylesheet" />
 @endsection
 
 @section('content')
@@ -45,8 +44,8 @@
                   <tr class="gradeU">
                     <td>{{ $department->name }}</td>
                     <td class="icon-column">
-                      <a href="{{ url('management/department/edit/'.$department->id) }}"><span rel="tooltip" title="@lang('admin.edit')" data-placement="bottom"><i class="icol-pencil"></i></span></a>&nbsp;&nbsp;
-                      <a href="{{ url('management/department/delete/'.$department->id) }}" onclick="return confirm('@lang('admin.delete_confirm')');"><span rel="tooltip" title="@lang('admin.delete')" data-placement="bottom"><i class="icol-cross"></i></span></a>
+                      <a href="{{ url('management/department/edit/'.$department->id) }}"><span rel="tooltip" title="@lang('admin.edit')" data-placement="bottom"><i class="fa fa-pencil" aria-hidden="true"></i></span></a>
+                      <a href="{{ url('management/department/delete/'.$department->id) }}" onclick="return confirm('@lang('admin.delete_confirm')');"><span rel="tooltip" title="@lang('admin.delete')" data-placement="bottom"><i class="fa fa-trash" aria-hidden="true"></i></span></a>
                     </td>
                   </tr>
                   @endforeach

@@ -4,7 +4,6 @@
 <!--dynamic table-->
     <link href="{{ asset('bucket/js/datatables/jquery.dataTables.min.css') }}" rel="stylesheet" />
     <link href="{{ asset('bucket/js/datatables/dataTables.material.min.css') }}" rel="stylesheet" />
-    <link href="{{ asset('bucket/css/icons.css') }}" rel="stylesheet" />
 @endsection
 
 @section('content')
@@ -47,9 +46,9 @@
                     <td>{{ $announcement->title }}</td>
                     <td>{{ $announcement->author->name }}</td>
                     <td class="icon-column">
-                      <a href="{{ url('management/announcement/show/'.$announcement->id) }}"><span rel="tooltip" title="@lang('admin.show')" data-placement="bottom"><i class="icol-magnifier"></i></span></a>&nbsp;&nbsp;
-                      <a href="{{ url('management/announcement/edit/'.$announcement->id) }}"><span rel="tooltip" title="@lang('admin.edit')" data-placement="bottom"><i class="icol-pencil"></i></span></a>&nbsp;&nbsp;
-                      <a href="{{ url('management/announcement/delete/'.$announcement->id) }}" onclick="return confirm('@lang('admin.delete_confirm')');"><span rel="tooltip" title="@lang('admin.delete')" data-placement="bottom"><i class="icol-cross"></i></span></a>
+                      <a href="{{ url('management/announcement/show/'.$announcement->id) }}"><span rel="tooltip" title="@lang('admin.show')" data-placement="bottom"><i class="fa fa-search" aria-hidden="true"></i></span></a>
+                      <a href="{{ url('management/announcement/edit/'.$announcement->id) }}"><span rel="tooltip" title="@lang('admin.edit')" data-placement="bottom"><i class="fa fa-pencil" aria-hidden="true"></i></span></a>
+                      <a href="{{ url('management/announcement/delete/'.$announcement->id) }}" onclick="return confirm('@lang('admin.delete_confirm')');"><span rel="tooltip" title="@lang('admin.delete')" data-placement="bottom"><i class="fa fa-trash" aria-hidden="true"></i></span></a>
                     </td>
                   </tr>
                   @endforeach

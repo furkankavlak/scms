@@ -1,6 +1,22 @@
 .icon-column{
 	text-align: center;
 	width: 100px;
+	font-size: 11pt;
+}
+.icon-column>a{
+	margin: 0 4px;
+}
+.icon-column .fa-search{
+	color: #0088cc;
+}
+.icon-column .fa-check{
+	color: #51a351;
+}
+.icon-column .fa-pencil{
+	color: #f89406;
+}
+.icon-column .fa-trash{
+	color: #bd362f;
 }
 
 a.logo{

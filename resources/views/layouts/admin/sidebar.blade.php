@@ -129,6 +129,26 @@
                       </li>
                     </ul>
                 </li>
+                <li class="sub-menu">
+                    <a href="javascript:;" @if(Request::is('management/meeting*')) class="active" @endif >
+                        <i class="fa fa-file-text-o"></i>
+                        <span>@lang('admin.meetings')</span>
+                    </a>
+                    <ul class="sub">
+                      <li @if(Request::is('management/meeting/add')) class="active" @endif >
+                        <a href="{{ url('management/meeting/add') }}">
+                          <i class="fa fa-plus"></i>
+                          <span>@lang('admin.add_meeting')</span>
+                        </a>
+                      </li>
+                      <li @if(Request::is('management/meeting/list')) class="active" @endif >
+                        <a href="{{ url('management/meeting/list') }}">
+                          <i class="fa fa-list"></i>
+                          <span>@lang('admin.meetings')</span>
+                        </a>
+                      </li>
+                    </ul>
+                </li>
             </ul>
           </div>
         <!-- sidebar menu end-->

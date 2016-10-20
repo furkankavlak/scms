@@ -50,7 +50,7 @@
                             <label for="event" class="control-label col-lg-3">@lang('admin.gallery_event')</label>
                             <div class="col-lg-6">
                                 <select class="form-control" id="event" name="event">
-                                  <option value="">This gallery does not belong to any event.</option>
+                                  <option value="">@lang('admin.gallery_notbelongsto_event')</option>
                                   @foreach(App\Event::all() as $event)
                                   <option value="{{ $event->id }}"{{ isset($gallery) ? ($event->id==$gallery->event_id ? ' selected':'') : ($event->id==old('event') ? ' selected':'') }}>{{ $event->name }}</option>
                                   @endforeach
