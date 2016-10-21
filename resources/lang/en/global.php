@@ -26,6 +26,9 @@ return [
     'organizer' => 'Organizer',
     'author' => 'Author',
     'title' => 'Title',
+    'topic' => 'Topic',
+    'status' => 'Status',
+    'summary' => 'Summary',
 
     'event' => 'Event',
     'events' => 'Events',
@@ -37,6 +40,13 @@ return [
     'female' => 'Female',
 
     'dd_mm_yyyy' => 'dd/mm/yyyy',
+
+    'prep_student' => 'Prep Student',
+    'grade_1st' => '1st',
+    'grade_2nd' => '2nd',
+    'grade_3rd' => '3rd',
+    'grade_4th' => '4th',
+    'graduated' => 'graduated',
 
 
 ];

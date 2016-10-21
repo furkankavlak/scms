@@ -16,8 +16,10 @@ return [
     'home' => 'Home',
     'show' => 'Show',
     'edit' => 'Edit',
+    'close' => 'Close',
     'delete' => 'Delete',
     'choose' => 'Choose',
+    'date' => 'Date',
 
     'members' => 'Members',
     'member_list' => 'Member List',
@@ -76,6 +78,7 @@ return [
     'gallery_name' => 'Gallery Name',
     'gallery_slug' => 'Gallery Slug',
     'gallery_event' => 'Event',
+    'gallery_notbelongsto_event' => 'This gallery does not belong to any event.',
     'gallery_added' => 'Gallery was added successfully.',
     'gallery_edited' => 'Gallery was edited successfully.',
     'gallery_deleted' => 'Gallery was deleted successfully.',
@@ -97,6 +100,21 @@ return [
     'announcement_added' => 'Announcement was added successfully.',
     'announcement_edited' => 'Announcement was edited successfully.',
     'announcement_deleted' => 'Announcement was deleted successfully.',
+
+
+    'meetings' => 'Meetings',
+    'add_meeting' => 'Add Meeting',
+    'edit_meeting' => 'Edit Meeting',
+    'close_meeting' => 'Close Meeting',
+    'meetings_list' => 'Meetings List',
+    'meeting_topic' => 'Meeting Topic',
+    'meeting_purpose' => 'Meeting Purpose',
+    'summary' => 'Summary',
+    'participants' => 'Participants',
+    'meeting_added' => 'Meeting was added successfully.',
+    'meeting_edited' => 'Meeting was edited successfully.',
+    'meeting_closed' => 'Meeting was closed successfully.',
+    'meeting_deleted' => 'Meeting was deleted successfully.',
 
 
     'delete_confirm' => 'Are you sure you want to delete this item?',

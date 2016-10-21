@@ -69,6 +69,15 @@ Route::group(['middleware' => ['auth', 'admin']], function () {
     Route::post('management/announcement/edit/{id}', 'AnnouncementController@update');
     Route::get('management/announcement/delete/{id}', 'AnnouncementController@delete');
 
+    Route::get('management/meeting/list', 'MeetingController@all');
+    Route::get('management/meeting/close/{id}', 'MeetingController@finishMeeting');
+    Route::post('management/meeting/close/{id}', 'MeetingController@closeMeeting');
+    Route::get('management/meeting/add', 'MeetingController@add');
+    Route::post('management/meeting/add', 'MeetingController@store');
+    Route::get('management/meeting/edit/{id}', 'MeetingController@edit');
+    Route::post('management/meeting/edit/{id}', 'MeetingController@update');
+    Route::get('management/meeting/delete/{id}', 'MeetingController@delete');
+
 
 
 });

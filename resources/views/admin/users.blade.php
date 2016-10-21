@@ -75,7 +75,8 @@
 <script type="text/javascript" language="javascript" src="{{ asset('bucket/js/datatables/js/dataTables.bootstrap.min.js') }}"></script>
 <!--script for this page-->
 <script type="text/javascript">
-  $('table').dataTable();
+  $('table').dataTable({"aaSorting": []});
+  $('[rel="tooltip"]').tooltip();
 </script>
 
 @endsection

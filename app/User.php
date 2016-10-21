@@ -78,6 +78,15 @@ class User extends Authenticatable
         3 => '3rd',
         4 => '4th',
         5 => 'Graduated'
+
+        /*
+            0 => trans('global.prep_student'),
+            1 => trans('global.grade_1st'),
+            2 => trans('global.grade_2nd'),
+            3 => trans('global.grade_3rd'),
+            4 => trans('global.grade_4th'),
+            5 => trans('global.graduated'),
+        */
       );
 
 
@@ -89,6 +98,10 @@ class User extends Authenticatable
     private static $genders = array(
       1 => 'Male',
       2 => 'Female'
+      /*
+        1 => trans('global.male'),
+        2 => trans('global.female'),
+      */
     );
 
     public function department()

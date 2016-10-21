@@ -36,6 +36,8 @@
                 <thead>
                   <tr>
                     <th>@lang('global.topic')</th>
+                    <th>@lang('global.date')</th>
+                    <th class="text-center">@lang('global.status')</th>
                     <th></th>
                   </tr>
                 </thead>
@@ -43,10 +45,15 @@
                   @foreach($meetings as $meeting)
                   <tr class="gradeU">
                     <td>{{ $meeting->topic }}</td>
+                    <td>{{ date('d M Y - H:i', strtotime($meeting->start_at)) }}</td>
+                    <td class="text-center">{{ $meeting->status() }}</td>
                     <td class="icon-column">
-                      <!-- <a href="{{ url('management/meeting/edit/'.$meeting->id) }}"><span rel="tooltip" title="@lang('admin.edit')" data-placement="bottom"><i class="fa fa-check"></i></span></a> -->
-                      <a href="{{ url('management/meeting/edit/'.$meeting->id) }}"><span rel="tooltip" title="@lang('admin.edit')" data-placement="bottom"><i class="fa fa-pencil"></i></span></a>
-                      <a href="{{ url('management/meeting/delete/'.$meeting->id) }}" onclick="return confirm('@lang('admin.delete_confirm')');"><span rel="tooltip" title="@lang('admin.delete')" data-placement="bottom"><i class="fa fa-trash"></i></span></a>
+                      @if($meeting->isClosed())
+                      <a href="{{ url('management/meeting/close/'.$meeting->id) }}"><span rel="tooltip" title="@lang('admin.show')" data-placement="bottom"><i class="fa fa-search" aria-hidden="true"></i></span></a>
+                      @endif
+                      <a href="{{ url('management/meeting/close/'.$meeting->id) }}"><span rel="tooltip" title="@lang('admin.close')" data-placement="bottom"><i class="fa fa-check" aria-hidden="true"></i></span></a>
+                      <a href="{{ url('management/meeting/edit/'.$meeting->id) }}"><span rel="tooltip" title="@lang('admin.edit')" data-placement="bottom"><i class="fa fa-pencil" aria-hidden="true"></i></span></a>
+                      <a href="{{ url('management/meeting/delete/'.$meeting->id) }}" onclick="return confirm('@lang('admin.delete_confirm')');"><span rel="tooltip" title="@lang('admin.delete')" data-placement="bottom"><i class="fa fa-trash" aria-hidden="true"></i></span></a>
                     </td>
                   </tr>
                   @endforeach
@@ -64,7 +71,8 @@
 <script type="text/javascript" language="javascript" src="{{ asset('bucket/js/datatables/js/dataTables.bootstrap.min.js') }}"></script>
 <!--script for this page-->
 <script type="text/javascript">
-  $('table').dataTable();
+  $('table').dataTable({"aaSorting": []});
+  $('[rel="tooltip"]').tooltip();
 </script>
 
 @endsection
