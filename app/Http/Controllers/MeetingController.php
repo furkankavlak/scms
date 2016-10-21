@@ -17,12 +17,12 @@ class MeetingController extends Controller
     public function all()
     {
       $meetings = Meeting::orderBy('status_id', 'asc')->orderBy('start_at', 'asc')->get();
-      return view('admin.meetings')->with('meetings', $meetings)->with('title', trans('admin.meetings'));
+      return view('admin.meetings')->with('meetings', $meetings)->with('title', trans('global.meetings'));
     }
 
     public function add()
     {
-      return view('admin.meeting-form')->with('title', trans('admin.add_meeting'));
+      return view('admin.meeting-form')->with('title', trans('global.add_meeting'));
     }
 
     public function close($id)
@@ -51,7 +51,7 @@ class MeetingController extends Controller
       $meeting->purpose = trim($request->get('purpose'));
       $meeting->save();
 
-      return back()->withMessage(trans('admin.meeting_added'));
+      return back()->withMessage(trans('global.meeting_added'));
 
     }
 
@@ -60,7 +60,7 @@ class MeetingController extends Controller
       $meeting = Meeting::find($id);
       if(!$meeting) abort(404);
 
-      return view('admin.meeting-form')->with('meeting', $meeting)->with('title', trans('admin.edit_meeting'));
+      return view('admin.meeting-form')->with('meeting', $meeting)->with('title', trans('global.edit_meeting'));
     }
 
     public function update(Request $request, $id)
@@ -83,7 +83,7 @@ class MeetingController extends Controller
       $meeting->purpose = trim($request->get('purpose'));
       $meeting->save();
 
-      return back()->withMessage(trans('admin.meeting_edited'));
+      return back()->withMessage(trans('global.meeting_edited'));
 
     }
 
@@ -94,7 +94,7 @@ class MeetingController extends Controller
 
       $users = User::where('group_id', '>=', 10)->get();
 
-      return view('admin.meeting-close')->with('meeting', $meeting)->with('users', $users)->with('title', trans('admin.close_meeting'));
+      return view('admin.meeting-close')->with('meeting', $meeting)->with('users', $users)->with('title', trans('global.close_meeting'));
     }
 
     public function closeMeeting(Request $request, $id)
@@ -122,7 +122,7 @@ class MeetingController extends Controller
 
       $meeting->save();
 
-      return back()->withMessage(trans('admin.meeting_closed'));
+      return back()->withMessage(trans('global.meeting_closed'));
 
     }
 
@@ -131,7 +131,7 @@ class MeetingController extends Controller
       $meeting= Meeting::find($id);
       $meeting->delete();
 
-      return redirect('management/meeting/list')->withMessage(trans('admin.meeting_deleted'));
+      return redirect('management/meeting/list')->withMessage(trans('global.meeting_deleted'));
 
     }
 }

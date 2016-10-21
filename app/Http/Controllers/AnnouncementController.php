@@ -16,12 +16,12 @@ class AnnouncementController extends Controller
     public function all()
     {
       $announcements = Announcement::orderBy('id', 'asc')->get();
-      return view('admin.announcements')->with('announcements', $announcements)->with('title', trans('admin.announcements'));
+      return view('admin.announcements')->with('announcements', $announcements)->with('title', trans('global.announcements'));
     }
 
     public function add()
     {
-      return view('admin.announcement-form')->with('title', trans('admin.add_announcement'));
+      return view('admin.announcement-form')->with('title', trans('global.add_announcement'));
     }
 
     public function show($id)
@@ -51,7 +51,7 @@ class AnnouncementController extends Controller
       $announcement->author_id = Auth::user()->id;
       $announcement->save();
 
-      return back()->withMessage(trans('admin.announcement_added'));
+      return back()->withMessage(trans('global.announcement_added'));
 
     }
 
@@ -60,7 +60,7 @@ class AnnouncementController extends Controller
       $announcement = Announcement::find($id);
       if(!$announcement) abort(404);
       
-      return view('admin.announcement-form')->with('announcement', $announcement)->with('title', trans('admin.edit_announcement'));
+      return view('admin.announcement-form')->with('announcement', $announcement)->with('title', trans('global.edit_announcement'));
     }
 
     public function update(Request $request, $id)
@@ -83,7 +83,7 @@ class AnnouncementController extends Controller
       $announcement->content = trim($request->get('content'));
       $announcement->save();
 
-      return back()->withMessage(trans('admin.announcement_edited'));
+      return back()->withMessage(trans('global.announcement_edited'));
 
     }
 
@@ -92,7 +92,7 @@ class AnnouncementController extends Controller
       $announcement= Announcement::find($id);
       $announcement->delete();
 
-      return redirect('management/announcement/list')->withMessage(trans('admin.announcement_deleted'));
+      return redirect('management/announcement/list')->withMessage(trans('global.announcement_deleted'));
 
     }
 }

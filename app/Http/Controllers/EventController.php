@@ -18,12 +18,12 @@ class EventController extends Controller
     public function all()
     {
       $events = Event::orderBy('id', 'asc')->get();
-      return view('admin.events')->with('events', $events)->with('title', trans('admin.events'));
+      return view('admin.events')->with('events', $events)->with('title', trans('global.events'));
     }
 
     public function add()
     {
-      return view('admin.event-form')->with('title', trans('admin.add_event'));
+      return view('admin.event-form')->with('title', trans('global.add_event'));
     }
 
     public function store(Request $request)
@@ -67,7 +67,7 @@ class EventController extends Controller
       $event->organizer_id = $organizer_id;
       $event->save();
 
-      return back()->withMessage(trans('admin.event_added'));
+      return back()->withMessage(trans('global.event_added'));
 
     }
 
@@ -76,7 +76,7 @@ class EventController extends Controller
       $event = Event::find($id);
       if(!$event) abort(404);
 
-      return view('admin.event-form')->with('event', $event)->with('title', trans('admin.edit_event'));
+      return view('admin.event-form')->with('event', $event)->with('title', trans('global.edit_event'));
     }
 
     public function update(Request $request, $id)
@@ -122,7 +122,7 @@ class EventController extends Controller
       $event->organizer_id = $organizer_id;
       $event->save();
 
-      return back()->withMessage(trans('admin.event_edited'));
+      return back()->withMessage(trans('global.event_edited'));
 
     }
 
@@ -131,7 +131,7 @@ class EventController extends Controller
       $event= Event::find($id);
       $event->delete();
 
-      return back()->withMessage(trans('admin.event_deleted'));
+      return back()->withMessage(trans('global.event_deleted'));
 
     }
 }

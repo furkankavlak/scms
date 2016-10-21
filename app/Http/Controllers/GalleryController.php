@@ -18,12 +18,12 @@ class GalleryController extends Controller
     public function all()
     {
       $galleries = Gallery::orderBy('id', 'asc')->get();
-      return view('admin.galleries')->with('galleries', $galleries)->with('title', trans('admin.galleries'));
+      return view('admin.galleries')->with('galleries', $galleries)->with('title', trans('global.galleries'));
     }
 
     public function add()
     {
-      return view('admin.gallery-form')->with('title', trans('admin.add_gallery'));
+      return view('admin.gallery-form')->with('title', trans('global.add_gallery'));
     }
 
     public function show($id)
@@ -60,7 +60,7 @@ class GalleryController extends Controller
       $gallery = Gallery::find($id);
       if(!$gallery) abort(404);
       
-      return view('admin.gallery-form')->with('gallery', $gallery)->with('title', trans('admin.edit_gallery'));
+      return view('admin.gallery-form')->with('gallery', $gallery)->with('title', trans('global.edit_gallery'));
     }
 
     public function update(Request $request, $id)
@@ -82,7 +82,7 @@ class GalleryController extends Controller
       $gallery->event_id = intval($request->get('event'));
       $gallery->save();
 
-      return back()->withMessage(trans('admin.gallery_edited'));
+      return back()->withMessage(trans('global.gallery_edited'));
 
     }
 
@@ -91,7 +91,7 @@ class GalleryController extends Controller
       $gallery= Gallery::find($id);
       $gallery->delete();
 
-      return back()->withMessage(trans('admin.gallery_deleted'));
+      return back()->withMessage(trans('global.gallery_deleted'));
 
     }
 
@@ -140,7 +140,7 @@ class GalleryController extends Controller
       }
       /* Photo Upload End */
 
-      return back()->withMessage(trans('admin.photo_added'));
+      return back()->withMessage(trans('global.photo_added'));
     }
 
     public function deletePhoto($id)
@@ -148,7 +148,7 @@ class GalleryController extends Controller
       $photo= Photo::find($id);
       $photo->delete();
 
-      return back()->withMessage(trans('admin.photo_deleted'));
+      return back()->withMessage(trans('global.photo_deleted'));
 
     }
 }

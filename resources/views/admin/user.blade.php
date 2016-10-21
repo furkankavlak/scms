@@ -16,8 +16,8 @@
         </div>
       </section>
       @if($user->confirmed==0)
-      <a href="{{ url('management/member/confirm/'.$user->id) }}" class="btn btn-success btn-block">Confirm</a>
-      <a href="{{ url('management/member/reject/'.$user->id) }}" class="btn btn-danger btn-block">Reject</a>
+      <a href="{{ url('management/member/confirm/'.$user->id) }}" class="btn btn-success btn-block">@lang('global.confirm')</a>
+      <a href="{{ url('management/member/reject/'.$user->id) }}" class="btn btn-danger btn-block">@lang('global.reject')</a>
       @endif
     </div>
     <div class="col-md-8">
@@ -32,41 +32,41 @@
         <div class="panel-body">
             <dl class="dl-horizontal">
 
-              <dt>Department</dt>
+              <dt>@lang('global.department')</dt>
               <dd>{{ $user->department->name }}</dd>
 
-              <dt>Student Number</dt>
+              <dt>@lang('global.student_number')</dt>
               <dd>{{ $user->student_number }}</dd>
 
               <hr>
 
-              <dt>Group</dt>
+              <dt>@lang('global.group')</dt>
               <dd>{{ $user->group() }}</dd>
 
-              <dt>Team</dt>
+              <dt>@lang('global.team')</dt>
               <dd>{{ $user->team ? $user->team->name : '-' }}</dd>
 
               <hr>
 
-              <dt>Gender</dt>
+              <dt>@lang('global.gender')</dt>
               <dd>{{ $user->gender() }}</dd>
 
-              <dt>Birthday</dt>
+              <dt>@lang('global.birthday')</dt>
               <dd>{{ date("d F Y", strtotime($user->birthday)) }}</dd>
 
-              <dt>Phone</dt>
+              <dt>@lang('global.phone')</dt>
               <dd>{{ $user->phone }}</dd>
 
-              <dt>E-mail</dt>
+              <dt>@lang('global.email')</dt>
               <dd>{{ $user->email }}</dd>
 
-              <dt>Website</dt>
+              <dt>@lang('global.website')</dt>
               <dd><a href="{{ $user->website }}">{{ $user->website }}</a></dd>
 
-              <dt>Bio</dt>
+              <dt>@lang('global.bio')</dt>
               <dd>{{ $user->bio }}</dd>
 
-              <dt>Whatsapp</dt>
+              <dt>@lang('global.whatsapp')</dt>
               <dd><input type="checkbox" disabled{{ $user->whatsapp==1 ? ' checked':'' }}></dd>
             </dl>
 

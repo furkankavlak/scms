@@ -35,7 +35,7 @@
               <table class="display table table-bordered table-striped">
                 <thead>
                   <tr>
-                    <th>Name</th>
+                    <th>@lang('global.name')</th>
                     <th></th>
                   </tr>
                 </thead>
@@ -44,8 +44,8 @@
                   <tr class="gradeU">
                     <td>{{ $department->name }}</td>
                     <td class="icon-column">
-                      <a href="{{ url('management/department/edit/'.$department->id) }}"><span rel="tooltip" title="@lang('admin.edit')" data-placement="bottom"><i class="fa fa-pencil" aria-hidden="true"></i></span></a>
-                      <a href="{{ url('management/department/delete/'.$department->id) }}" onclick="return confirm('@lang('admin.delete_confirm')');"><span rel="tooltip" title="@lang('admin.delete')" data-placement="bottom"><i class="fa fa-trash" aria-hidden="true"></i></span></a>
+                      <a href="{{ url('management/department/edit/'.$department->id) }}"><span rel="tooltip" title="@lang('global.edit')" data-placement="bottom"><i class="fa fa-pencil" aria-hidden="true"></i></span></a>
+                      <a href="{{ url('management/department/delete/'.$department->id) }}" onclick="return confirm('@lang('global.delete_confirm')');"><span rel="tooltip" title="@lang('global.delete')" data-placement="bottom"><i class="fa fa-trash" aria-hidden="true"></i></span></a>
                     </td>
                   </tr>
                   @endforeach

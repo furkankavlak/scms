@@ -29,7 +29,7 @@
                     <form class="form-horizontal" id="event-form" method="post">
                         {{ csrf_field() }}
                         <div class="form-group ">
-                            <label for="name" class="control-label col-lg-3">@lang('admin.event_name')</label>
+                            <label for="name" class="control-label col-lg-3">@lang('global.event_name')</label>
                             <div class="col-lg-6">
                                 <input class="form-control " id="name" name="name" type="text" minlength="3" value="{{ isset($event) ? $event->name : old('name') }}" required />
                                 @if ($errors->has('name'))
@@ -40,7 +40,7 @@
                             </div>
                         </div>
                         <div class="form-group ">
-                            <label for="slug" class="control-label col-lg-3">@lang('admin.event_slug')</label>
+                            <label for="slug" class="control-label col-lg-3">@lang('global.event_slug')</label>
                             <div class="col-lg-6">
                                 <input class="form-control " id="slug" name="slug" type="text" minlength="3" value="{{ isset($event) ? $event->slug : old('slug') }}" required />
                                 @if ($errors->has('slug'))
@@ -51,7 +51,7 @@
                             </div>
                         </div>
                         <div class="form-group ">
-                            <label for="start" class="control-label col-lg-3">@lang('admin.start')</label>
+                            <label for="start" class="control-label col-lg-3">@lang('global.start')</label>
                             <div class="col-lg-6">
                                 <input type="text" id="start" name="start" class="form_datetime form-control" type="text" value="{{ isset($event) ? date('d/m/Y H:i', strtotime($event->start_at)) : old('start') }}" required>
                                 @if ($errors->has('start'))
@@ -62,7 +62,7 @@
                             </div>
                         </div>
                         <div class="form-group ">
-                            <label for="end" class="control-label col-lg-3">@lang('admin.end')</label>
+                            <label for="end" class="control-label col-lg-3">@lang('global.end')</label>
                             <div class="col-lg-6">
                                 <input type="text" id="end" name="end" class="form_datetime form-control" type="text" value="{{ isset($event) ? date('d/m/Y H:i', strtotime($event->end_at)) : old('end') }}" required>
                                 @if ($errors->has('end'))
@@ -73,7 +73,7 @@
                             </div>
                         </div>
                         <div class="form-group ">
-                            <label for="place" class="control-label col-lg-3">@lang('admin.event_place')</label>
+                            <label for="place" class="control-label col-lg-3">@lang('global.event_place')</label>
                             <div class="col-lg-6">
                                 <input class="form-control " id="place" name="place" type="text" minlength="3" value="{{ isset($event) ? $event->place : old('place') }}" required />
                                 @if ($errors->has('place'))
@@ -84,7 +84,7 @@
                             </div>
                         </div>
                         <div class="form-group ">
-                            <label for="address" class="control-label col-lg-3">@lang('admin.address')</label>
+                            <label for="address" class="control-label col-lg-3">@lang('global.address')</label>
                             <div class="col-lg-6">
                                 <input class="form-control " id="address" name="address" type="text" value="{{ isset($event) ? $event->address : old('address') }}" />
                                 @if ($errors->has('address'))
@@ -95,7 +95,7 @@
                             </div>
                         </div>
                         <div class="form-group ">
-                            <label for="description" class="control-label col-lg-3">@lang('admin.description')</label>
+                            <label for="description" class="control-label col-lg-3">@lang('global.description')</label>
                             <div class="col-lg-6">
                                 <textarea class="form-control " id="description" name="description" type="text">{{ isset($event) ? $event->description : old('description') }}</textarea>
                                 @if ($errors->has('description'))
@@ -106,7 +106,7 @@
                             </div>
                         </div>
                         <div class="form-group ">
-                            <label for="link" class="control-label col-lg-3">@lang('admin.link')</label>
+                            <label for="link" class="control-label col-lg-3">@lang('global.link')</label>
                             <div class="col-lg-6">
                                 <input class="form-control " id="link" name="link" type="text" value="{{ isset($event) ? $event->link : old('link') }}" />
                                 @if ($errors->has('link'))
@@ -117,10 +117,10 @@
                             </div>
                         </div>
                         <div class="form-group ">
-                            <label for="price" class="control-label col-lg-3">@lang('admin.price')</label>
+                            <label for="price" class="control-label col-lg-3">@lang('global.price')</label>
                             <div class="col-lg-6">
                               <div class="input-group m-bot15">
-                                  <input class="form-control " id="price" name="price" type="text" value="{{ isset($event) ? $event->price : old('price') }}" placeholder="@lang('admin.free')" />
+                                  <input class="form-control " id="price" name="price" type="text" value="{{ isset($event) ? $event->price : old('price') }}" placeholder="@lang('global.free')" />
                                       <span class="input-group-addon">₺</span>
                               </div>
                                 @if ($errors->has('price'))
@@ -131,16 +131,16 @@
                             </div>
                         </div>
                         <div class="form-group ">
-                            <label for="organizer" class="control-label col-lg-3">@lang('admin.organizer')</label>
+                            <label for="organizer" class="control-label col-lg-3">@lang('global.organizer')</label>
                             <div class="col-lg-6">
                               <select class="form-control" id="organizer" name="organizer">
-                                <option value="" disabled selected>@lang('admin.choose')</option>
+                                <option value="" disabled selected>@lang('global.choose')</option>
                                 @foreach(App\Organizer::all() as $organizer)
                                 <option value="{{ $organizer->id }}"{{ isset($event) ? ($organizer->id==$event->organizer_id ? ' selected':'') : ($organizer->id==old('organizer') ? ' selected':'') }}>{{ $organizer->name }}</option>
                                 @endforeach
-                                <option value="other"{{ old('organizer')=='other' ? ' selected':'' }}>@lang('admin.other')</option>
+                                <option value="other"{{ old('organizer')=='other' ? ' selected':'' }}>@lang('global.other')</option>
                               </select>
-                              <input class="form-control" style="{{ isset($event) || old('organizer')!='other' ? 'display: none;':'' }}" id="other_organizer" name="other_organizer" type="text" value="{{ old('other_organizer') }}" placeholder="@lang('admin.other')" />
+                              <input class="form-control" style="{{ isset($event) || old('organizer')!='other' ? 'display: none;':'' }}" id="other_organizer" name="other_organizer" type="text" value="{{ old('other_organizer') }}" placeholder="@lang('global.other')" />
 
                               @if ($errors->has('organizer'))
                                   <div class="alert alert-block alert-danger fade in">

@@ -25,7 +25,7 @@
                     <form class="form-horizontal" id="gallery-form" method="post">
                         {{ csrf_field() }}
                         <div class="form-group ">
-                            <label for="name" class="control-label col-lg-3">@lang('admin.gallery_name')</label>
+                            <label for="name" class="control-label col-lg-3">@lang('global.gallery_name')</label>
                             <div class="col-lg-6">
                                 <input class="form-control " id="name" name="name" type="text" minlength="3" value="{{ isset($gallery) ? $gallery->name : old('name') }}" required />
                                 @if ($errors->has('name'))
@@ -36,7 +36,7 @@
                             </div>
                         </div>
                         <div class="form-group ">
-                            <label for="slug" class="control-label col-lg-3">@lang('admin.gallery_slug')</label>
+                            <label for="slug" class="control-label col-lg-3">@lang('global.gallery_slug')</label>
                             <div class="col-lg-6">
                                 <input class="form-control " id="slug" name="slug" type="text" minlength="3" value="{{ isset($gallery) ? $gallery->slug : old('slug') }}" required />
                                 @if ($errors->has('slug'))
@@ -47,10 +47,10 @@
                             </div>
                         </div>
                         <div class="form-group ">
-                            <label for="event" class="control-label col-lg-3">@lang('admin.gallery_event')</label>
+                            <label for="event" class="control-label col-lg-3">@lang('global.gallery_event')</label>
                             <div class="col-lg-6">
                                 <select class="form-control" id="event" name="event">
-                                  <option value="">@lang('admin.gallery_notbelongsto_event')</option>
+                                  <option value="">@lang('global.gallery_notbelongsto_event')</option>
                                   @foreach(App\Event::all() as $event)
                                   <option value="{{ $event->id }}"{{ isset($gallery) ? ($event->id==$gallery->event_id ? ' selected':'') : ($event->id==old('event') ? ' selected':'') }}>{{ $event->name }}</option>
                                   @endforeach

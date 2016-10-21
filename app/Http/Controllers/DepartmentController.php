@@ -16,12 +16,12 @@ class DepartmentController extends Controller
     public function all()
     {
       $departments = Department::orderBy('id', 'asc')->get();
-      return view('admin.departments')->with('departments', $departments)->with('title', trans('admin.departments'));
+      return view('admin.departments')->with('departments', $departments)->with('title', trans('global.departments'));
     }
 
     public function add()
     {
-      return view('admin.department-form')->with('title', trans('admin.add_department'));
+      return view('admin.department-form')->with('title', trans('global.add_department'));
     }
 
     public function store(Request $request)
@@ -40,7 +40,7 @@ class DepartmentController extends Controller
       $department->slug = trim($request->get('slug'));
       $department->save();
 
-      return back()->withMessage(trans('admin.department_added'));
+      return back()->withMessage(trans('global.department_added'));
 
     }
 
@@ -49,7 +49,7 @@ class DepartmentController extends Controller
       $department = Department::find($id);
       if(!$department) abort(404);
 
-      return view('admin.department-form')->with('department', $department)->with('title', trans('admin.edit_department'));
+      return view('admin.department-form')->with('department', $department)->with('title', trans('global.edit_department'));
     }
 
     public function update(Request $request, $id)
@@ -70,7 +70,7 @@ class DepartmentController extends Controller
       $department->slug = trim($request->get('slug'));
       $department->save();
 
-      return back()->withMessage(trans('admin.department_edited'));
+      return back()->withMessage(trans('global.department_edited'));
 
     }
 
@@ -79,7 +79,7 @@ class DepartmentController extends Controller
       $department= Department::find($id);
       $department->delete();
 
-      return back()->withMessage(trans('admin.department_deleted'));
+      return back()->withMessage(trans('global.department_deleted'));
 
     }
 }

@@ -25,8 +25,8 @@
                     </div>
                     <div class="col-md-4">
                         <div class="compose-btn pull-right">
-                            <a href="{{ url('management/announcement/edit/'.$announcement->id) }}"class="btn  btn-sm btn-warning tooltips" data-original-title="@lang('admin.edit')" type="button" data-toggle="tooltip" data-placement="top" title=""><i class="fa fa-edit"></i> </a>
-                            <a href="{{ url('management/announcement/delete/'.$announcement->id) }}" onclick="return confirm('@lang('admin.delete_confirm')');" class="btn btn-sm btn-danger tooltips" data-original-title="@lang('admin.delete')" data-toggle="tooltip" data-placement="top" title=""><i class="fa fa-trash-o"></i></a>
+                            <a href="{{ url('management/announcement/edit/'.$announcement->id) }}"class="btn  btn-sm btn-warning tooltips" data-original-title="@lang('global.edit')" type="button" data-toggle="tooltip" data-placement="top" title=""><i class="fa fa-edit"></i> </a>
+                            <a href="{{ url('management/announcement/delete/'.$announcement->id) }}" onclick="return confirm('@lang('global.delete_confirm')');" class="btn btn-sm btn-danger tooltips" data-original-title="@lang('global.delete')" data-toggle="tooltip" data-placement="top" title=""><i class="fa fa-trash-o"></i></a>
                         </div>
                     </div>
 

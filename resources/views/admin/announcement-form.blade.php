@@ -25,7 +25,7 @@
                     <form class="form-horizontal" id="announcement-form" method="post">
                         {{ csrf_field() }}
                         <div class="form-group ">
-                            <label for="title" class="control-label col-lg-3">@lang('admin.announcement_title')</label>
+                            <label for="title" class="control-label col-lg-3">@lang('global.announcement_title')</label>
                             <div class="col-lg-6">
                                 <input class="form-control " id="title" name="title" type="text" minlength="3" value="{{ isset($announcement) ? $announcement->title : old('title') }}" required />
                                 @if ($errors->has('title'))
@@ -36,7 +36,7 @@
                             </div>
                         </div>
                         <div class="form-group ">
-                            <label for="slug" class="control-label col-lg-3">@lang('admin.announcement_slug')</label>
+                            <label for="slug" class="control-label col-lg-3">@lang('global.announcement_slug')</label>
                             <div class="col-lg-6">
                                 <input class="form-control " id="slug" name="slug" type="text" minlength="3" value="{{ isset($announcement) ? $announcement->slug : old('slug') }}" required />
                                 @if ($errors->has('slug'))
@@ -47,7 +47,7 @@
                             </div>
                         </div>
                         <div class="form-group ">
-                            <label for="content" class="control-label col-lg-3">@lang('admin.announcement_content')</label>
+                            <label for="content" class="control-label col-lg-3">@lang('global.announcement_content')</label>
                             <div class="col-lg-6">
                                 <textarea class="form-control " id="content" name="content" minlength="3" required />{{ isset($announcement) ? $announcement->content : old('content') }}</textarea>
                                 @if ($errors->has('content'))

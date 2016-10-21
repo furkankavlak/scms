@@ -17,13 +17,13 @@ class UserController extends Controller
     public function all()
     {
       $users = User::where('confirmed', 1)->orderBy('id', 'asc')->get();
-      return view('admin.users')->with('users', $users)->with('title', trans('admin.members'));
+      return view('admin.users')->with('users', $users)->with('title', trans('global.members'));
     }
 
     public function applications()
     {
       $users = User::where('confirmed', 0)->orderBy('id', 'asc')->get();
-      return view('admin.users')->with('users', $users)->with('title', trans('admin.applications'));
+      return view('admin.users')->with('users', $users)->with('title', trans('global.applications'));
     }
 
     public function show($id)
@@ -39,7 +39,7 @@ class UserController extends Controller
       $user = User::find($id);
       if(!$user) abort(404);
 
-      return view('admin.user-form')->with('user', $user)->with('title', trans('admin.edit_member'));
+      return view('admin.user-form')->with('user', $user)->with('title', trans('global.edit_member'));
     }
 
     public function update(Request $request, $id)
@@ -84,7 +84,7 @@ class UserController extends Controller
 
       $user->save();
 
-      return back()->withMessage(trans('admin.member_edited'));
+      return back()->withMessage(trans('global.member_edited'));
 
     }
 
@@ -94,7 +94,7 @@ class UserController extends Controller
       $user->confirmed = 1;
       $user->save();
 
-      return back()->withMessage(trans('admin.member_confirmed'))->with('color', 'success');
+      return back()->withMessage(trans('global.member_confirmed'))->with('color', 'success');
     }
 
     public function reject($id)
@@ -103,7 +103,7 @@ class UserController extends Controller
       $user->confirmed = 2;
       $user->save();
 
-      return back()->withMessage(trans('admin.member_rejected'))->with('color', 'warning');
+      return back()->withMessage(trans('global.member_rejected'))->with('color', 'warning');
     }
 
     public function delete($id)
@@ -111,6 +111,6 @@ class UserController extends Controller
       $user = User::find($id);
       $user->delete();
 
-      return back()->withMessage(trans('admin.member_deleted'));
+      return back()->withMessage(trans('global.member_deleted'));
     }
 }

@@ -15,12 +15,12 @@ class TeamController extends Controller
     public function all()
     {
       $teams = Team::orderBy('id', 'asc')->get();
-      return view('admin.teams')->with('teams', $teams)->with('title', trans('admin.teams'));
+      return view('admin.teams')->with('teams', $teams)->with('title', trans('global.teams'));
     }
 
     public function add()
     {
-      return view('admin.team-form')->with('title', trans('admin.add_team'));
+      return view('admin.team-form')->with('title', trans('global.add_team'));
     }
 
     public function store(Request $request)
@@ -39,7 +39,7 @@ class TeamController extends Controller
       $team->slug = trim($request->get('slug'));
       $team->save();
 
-      return back()->withMessage(trans('admin.team_added'));
+      return back()->withMessage(trans('global.team_added'));
 
     }
 
@@ -48,7 +48,7 @@ class TeamController extends Controller
       $team = Team::find($id);
       if(!$team) abort(404);
 
-      return view('admin.team-form')->with('team', $team)->with('title', trans('admin.edit_team'));
+      return view('admin.team-form')->with('team', $team)->with('title', trans('global.edit_team'));
     }
 
     public function update(Request $request, $id)
@@ -69,7 +69,7 @@ class TeamController extends Controller
       $team->slug = trim($request->get('slug'));
       $team->save();
 
-      return back()->withMessage(trans('admin.team_edited'));
+      return back()->withMessage(trans('global.team_edited'));
 
     }
 
@@ -78,7 +78,7 @@ class TeamController extends Controller
       $team= Team::find($id);
       $team->delete();
 
-      return back()->withMessage(trans('admin.team_deleted'));
+      return back()->withMessage(trans('global.team_deleted'));
 
     }
 }

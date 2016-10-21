@@ -25,7 +25,7 @@
                     <form class="form-horizontal" id="team-form" method="post">
                         {{ csrf_field() }}
                         <div class="form-group ">
-                            <label for="name" class="control-label col-lg-3">@lang('admin.team_name')</label>
+                            <label for="name" class="control-label col-lg-3">@lang('global.team_name')</label>
                             <div class="col-lg-6">
                                 <input class="form-control " id="name" name="name" type="text" minlength="3" value="{{ isset($team) ? $team->name : old('name') }}" required />
                                 @if ($errors->has('name'))
@@ -36,7 +36,7 @@
                             </div>
                         </div>
                         <div class="form-group ">
-                            <label for="slug" class="control-label col-lg-3">@lang('admin.team_slug')</label>
+                            <label for="slug" class="control-label col-lg-3">@lang('global.team_slug')</label>
                             <div class="col-lg-6">
                                 <input class="form-control " id="slug" name="slug" type="text" minlength="3" value="{{ isset($team) ? $team->slug : old('slug') }}" required />
                                 @if ($errors->has('slug'))

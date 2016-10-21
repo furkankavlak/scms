@@ -25,14 +25,14 @@
               {{ isset($title) ? $title:'' }}
           </header>
           <div class="panel-body">
-              <a href="#upload" data-toggle="modal" type="button" class="btn pull-right btn-sm"><i class="fa fa-upload"></i> @lang('admin.upload_new_photo')</a>
+              <a href="#upload" data-toggle="modal" type="button" class="btn pull-right btn-sm"><i class="fa fa-upload"></i> @lang('global.upload_new_photo')</a>
               <div id="gallery" class="media-gal">
                   @foreach($gallery->photos()->get() as $photo)
                   <div class="item" >
                       <img src="{{ $photo->photo('small') }}" alt="" />
                       <p></p>
                       <a target="_blank" href="{{ $photo->photo('big') }}" class="btn btn-white btn-sm"><i class="fa fa-arrows-alt"></i></a>
-                      <a href="{{ url('management/gallery/photo/delete/'.$photo->id) }}" onclick="return confirm('@lang('admin.delete_confirm')');" class="btn btn-danger btn-sm pull-right"><i class="fa fa-trash-o"></i></a>
+                      <a href="{{ url('management/gallery/photo/delete/'.$photo->id) }}" onclick="return confirm('@lang('global.delete_confirm')');" class="btn btn-danger btn-sm pull-right"><i class="fa fa-trash-o"></i></a>
                   </div>
                   @endforeach
               </div>
@@ -48,7 +48,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
-                <h4 class="modal-title">@lang('admin.upload_new_photo')</h4>
+                <h4 class="modal-title">@lang('global.upload_new_photo')</h4>
             </div>
 
             <div class="modal-body row">
@@ -56,7 +56,7 @@
               <form class="form-horizontal" id="photo-form" method="post" action="{{ url('management/gallery/photo/add/'.$gallery->id )}}" enctype="multipart/form-data">
                   {{ csrf_field() }}
                   <div class="form-group ">
-                      <label for="photo" class="control-label col-lg-3">@lang('admin.photo')</label>
+                      <label for="photo" class="control-label col-lg-3">@lang('global.photo')</label>
                       <div class="col-lg-6">
                           <input id="photo" name="photo" type="file" required />
                           @if ($errors->has('photo'))
@@ -67,7 +67,7 @@
                       </div>
                   </div>
                   <div class="form-group ">
-                      <label for="name" class="control-label col-lg-3">@lang('admin.photo_name')</label>
+                      <label for="name" class="control-label col-lg-3">@lang('global.photo_name')</label>
                       <div class="col-lg-6">
                           <input class="form-control" id="name" name="name" type="text" minlength="3" value="{{ old('name') }}" required />
                           @if ($errors->has('name'))
@@ -78,7 +78,7 @@
                       </div>
                   </div>
                   <div class="form-group ">
-                      <label for="slug" class="control-label col-lg-3">@lang('admin.photo_slug')</label>
+                      <label for="slug" class="control-label col-lg-3">@lang('global.photo_slug')</label>
                       <div class="col-lg-6">
                           <input class="form-control" id="slug" name="slug" type="text" minlength="3" value="{{ old('slug') }}" required />
                           @if ($errors->has('slug'))

@@ -55,7 +55,7 @@
                             </div>
                         </div>
                         <div class="form-group ">
-                            <label for="participant" class="control-label col-lg-3">@lang('admin.participants')</label>
+                            <label for="participant" class="control-label col-lg-3">@lang('global.participants')</label>
                             <div class="col-lg-6 row">
                                 @foreach($users as $user)
                                 <div class="col-md-6">

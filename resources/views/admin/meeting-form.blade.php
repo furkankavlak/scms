@@ -29,7 +29,7 @@
                     <form class="form-horizontal" id="meeting-form" method="post">
                         {{ csrf_field() }}
                         <div class="form-group ">
-                            <label for="topic" class="control-label col-lg-3">@lang('admin.meeting_topic')</label>
+                            <label for="topic" class="control-label col-lg-3">@lang('global.meeting_topic')</label>
                             <div class="col-lg-6">
                                 <input class="form-control " id="topic" name="topic" type="text" minlength="3" value="{{ isset($meeting) ? $meeting->topic : old('topic') }}" required />
                                 @if ($errors->has('topic'))
@@ -40,7 +40,7 @@
                             </div>
                         </div>
                         <div class="form-group ">
-                            <label for="start" class="control-label col-lg-3">@lang('admin.date')</label>
+                            <label for="start" class="control-label col-lg-3">@lang('global.date')</label>
                             <div class="col-lg-6">
                                 <input type="text" id="start" name="start" class="form_datetime form-control" type="text" value="{{ isset($meeting) ? date('d/m/Y H:i', strtotime($meeting->start_at)) : old('start') }}" required>
                                 @if ($errors->has('start'))
@@ -51,7 +51,7 @@
                             </div>
                         </div>
                         <div class="form-group ">
-                            <label for="purpose" class="control-label col-lg-3">@lang('admin.meeting_purpose')</label>
+                            <label for="purpose" class="control-label col-lg-3">@lang('global.meeting_purpose')</label>
                             <div class="col-lg-6">
                                 <textarea class="form-control " id="purpose" name="purpose" minlength="3" rows="5" required>{{ isset($meeting) ? $meeting->purpose : old('purpose') }}</textarea>
                                 @if ($errors->has('purpose'))

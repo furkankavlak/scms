@@ -40,10 +40,10 @@
               <table class="display table table-bordered table-striped">
                 <thead>
                   <tr>
-                    <th>Student Number</th>
-                    <th>Name</th>
-                    <th>Department</th>
-                    <th>Class</th>
+                    <th>@lang('global.student_number')</th>
+                    <th>@lang('global.name')</th>
+                    <th>@lang('global.department')</th>
+                    <th>@lang('global.grade')</th>
                     <th></th>
                   </tr>
                 </thead>
@@ -55,9 +55,9 @@
                     <td>{{ $user->department->name }}</td>
                     <td>{{ $user->grade() }}</td>
                     <td class="icon-column">
-                      <a href="{{ url('management/member/show/'.$user->id) }}"><span rel="tooltip" title="@lang('admin.show')" data-placement="bottom"><i class="fa fa-search" aria-hidden="true"></i></span></a>
-                      <a href="{{ url('management/member/edit/'.$user->id) }}"><span rel="tooltip" title="@lang('admin.edit')" data-placement="bottom"><i class="fa fa-pencil" aria-hidden="true"></i></span></a>
-                      <a href="{{ url('management/member/delete/'.$user->id) }}" onclick="return confirm('@lang('admin.delete_confirm')');"><span rel="tooltip" title="@lang('admin.delete')" data-placement="bottom"><i class="fa fa-trash" aria-hidden="true"></i></span></a>
+                      <a href="{{ url('management/member/show/'.$user->id) }}"><span rel="tooltip" title="@lang('global.show')" data-placement="bottom"><i class="fa fa-search" aria-hidden="true"></i></span></a>
+                      <a href="{{ url('management/member/edit/'.$user->id) }}"><span rel="tooltip" title="@lang('global.edit')" data-placement="bottom"><i class="fa fa-pencil" aria-hidden="true"></i></span></a>
+                      <a href="{{ url('management/member/delete/'.$user->id) }}" onclick="return confirm('@lang('global.delete_confirm')');"><span rel="tooltip" title="@lang('global.delete')" data-placement="bottom"><i class="fa fa-trash" aria-hidden="true"></i></span></a>
                     </td>
                   </tr>
                   @endforeach
