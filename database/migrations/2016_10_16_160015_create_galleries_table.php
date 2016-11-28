@@ -21,6 +21,10 @@ class CreateGalleriesTable extends Migration
             $table->timestamps();
             $table->softDeletes();
         });
+
+        // Schema::table('galleries', function (Blueprint $table) {
+        //     $table->foreign('event_id')->references('id')->on('events');
+        // });
     }
 
     /**
