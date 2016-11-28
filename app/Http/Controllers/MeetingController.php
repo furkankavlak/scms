@@ -92,7 +92,7 @@ class MeetingController extends Controller
       $meeting = Meeting::find($id);
       if(!$meeting) abort(404);
 
-      $users = User::where('group_id', '>=', 10)->get();
+      $users = User::orderBy('group_id', 'desc')->orderBy('name', 'asc')->get();
 
       return view('admin.meeting-close')->with('meeting', $meeting)->with('users', $users)->with('title', trans('global.close_meeting'));
     }

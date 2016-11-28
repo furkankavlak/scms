@@ -2,6 +2,7 @@
 
 @section('style')
 <link rel="stylesheet" type="text/css" href="{{ asset('bucket/js/bootstrap-datetimepicker/css/datetimepicker.css') }}" />
+<link rel="stylesheet" type="text/css" href="{{ asset('bucket/js/jquery-multi-select/css/multi-select.css') }}" />
 @endsection
 
 @section('content')
@@ -56,14 +57,12 @@
                         </div>
                         <div class="form-group ">
                             <label for="participant" class="control-label col-lg-3">@lang('global.participants')</label>
-                            <div class="col-lg-6 row">
-                                @foreach($users as $user)
-                                <div class="col-md-6">
-                                    <label>
-                                      <input type="checkbox" name="participant[]" value="{{ $user->id }}"{{ $meeting->isParticipant($user->id) ? ' checked':'' }}> {{ $user->name }}
-                                    </label>
-                                </div>
-                                @endforeach
+                            <div class="col-lg-6">
+                              <select multiple="multiple" class="multi-select" id="participant" name="participant[]">
+                                    @foreach($users as $user)
+                                    <option value="{{ $user->id }}"{{ $meeting->isParticipant($user->id) ? ' selected':'' }}>{{ $user->name }}</option>
+                                    @endforeach
+                                </select>
                                 @if ($errors->has('participant'))
                                     <div class="alert alert-block alert-danger fade in">
                                         <strong>{{ $errors->first('participant') }}</strong>
@@ -88,9 +87,11 @@
 @section('script')
 <script type="text/javascript" src="{{ asset('bucket/js/jquery.validate.min.js') }}"></script>
 <script type="text/javascript" src="{{ asset('bucket/js/bootstrap-datetimepicker/js/bootstrap-datetimepicker.js') }}"></script>
+<script type="text/javascript" src="{{ asset('bucket/js/jquery-multi-select/js/jquery.multi-select.js') }}"></script>
 <script type="text/javascript">
   $("#meeting-form").validate();
 
   $(".form_datetime").datetimepicker({format: 'dd/mm/yyyy hh:ii', autoclose: true});
+  $('#participant').multiSelect();
 </script>
 @endsection
