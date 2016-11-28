@@ -154,6 +154,22 @@
                               @endif
                             </div>
                         </div>
+                        <div class="form-group ">
+                            <label for="" class="control-label col-lg-3">@lang('global.application_form')</label>
+                            <div class="col-lg-6">
+
+                                <label for="application_form">
+                                  <input id="application_form" type="checkbox" name="application_form" value="1" {{ (isset($event) ? $event->application_form : old('application_form'))==1 ? ' checked':'' }}>
+                                  @lang('global.has_application_form')
+                                </label>
+
+                                @if ($errors->has('application_form'))
+                                    <div class="alert alert-block alert-danger fade in">
+                                        <strong>{{ $errors->first('application_form') }}</strong>
+                                    </div>
+                                @endif
+                            </div>
+                        </div>
                         <div class="form-group">
                             <div class="col-lg-offset-3 col-lg-6">
                                 <button class="btn btn-primary" type="submit">@lang('global.save')</button>

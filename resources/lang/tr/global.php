@@ -121,6 +121,8 @@ return [
     'link' => 'Link',
     'organizer' => 'Düzenleyen',
     'other' => 'Diğer',
+    'application_form' => 'Başvuru Formu',
+    'has_application_form' => 'Başvuru Formu var',
 
     'gallery' => 'Galeri',
     'galleries' => 'Galeriler',

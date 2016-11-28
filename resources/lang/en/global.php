@@ -121,6 +121,8 @@ return [
     'link' => 'Link',
     'organizer' => 'Organizer',
     'other' => 'Other',
+    'application_form' => 'Application Form',
+    'has_application_form' => 'Has an Application Form',
 
     'gallery' => 'Gallery',
     'galleries' => 'Galleries',

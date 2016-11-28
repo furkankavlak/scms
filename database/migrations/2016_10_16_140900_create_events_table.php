@@ -25,6 +25,7 @@ class CreateEventsTable extends Migration
             $table->float('price', 8, 2);
             $table->tinyInteger('organizer_id');
             $table->string('link');
+            $table->boolean('application_form');
             $table->timestamps();
             $table->softDeletes();
         });

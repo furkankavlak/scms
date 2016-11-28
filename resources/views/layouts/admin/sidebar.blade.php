@@ -51,7 +51,7 @@
                 </li>
                 <li class="sub-menu">
                     <a href="javascript:;" @if(Request::is('management/department*')) class="active" @endif >
-                        <i class="fa fa-list"></i>
+                        <i class="fa fa-graduation-cap"></i>
                         <span>@lang('global.departments')</span>
                     </a>
                     <ul class="sub">

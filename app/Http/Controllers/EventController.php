@@ -65,6 +65,7 @@ class EventController extends Controller
       $event->link = trim($request->get('link'));
       $event->price = doubleval(str_replace(',', '.', $request->get('price')));
       $event->organizer_id = $organizer_id;
+      $event->application_form = intval($request->get('application_form'));
       $event->save();
 
       return back()->withMessage(trans('global.event_added'));
@@ -120,6 +121,7 @@ class EventController extends Controller
       $event->link = trim($request->get('link'));
       $event->price = doubleval(str_replace(',', '.', $request->get('price')));
       $event->organizer_id = $organizer_id;
+      $event->application_form = intval($request->get('application_form'));
       $event->save();
 
       return back()->withMessage(trans('global.event_edited'));
