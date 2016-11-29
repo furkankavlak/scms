@@ -23,6 +23,7 @@ class CreateEventsTable extends Migration
             $table->datetime('start_at');
             $table->datetime('end_at');
             $table->float('price', 8, 2);
+            $table->smallInteger('quota');
             $table->tinyInteger('organizer_id');
             $table->string('link');
             $table->boolean('application_form');

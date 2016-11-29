@@ -26,6 +26,7 @@
 
               </div>
               <div id="applications" class="tab-pane ">
+                @if($event->application_form)
                 <table class="display table table-bordered table-striped">
                   <thead>
                     <tr>
@@ -51,6 +52,13 @@
                     @endforeach
                   </tbody>
                 </table>
+                @else
+                <div class="flash alert-info">
+                    <p class="panel-body text-center">
+                      @lang('global.no_application_required_for_event')
+                    </p>
+                </div>
+                @endif
               </div>
             </div>
           </div>

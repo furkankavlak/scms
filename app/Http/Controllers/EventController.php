@@ -26,10 +26,6 @@ class EventController extends Controller
       $event = Event::find($id);
       if(!$event) abort(404);
 
-      // echo '<pre>';
-      // echo $event->applications();
-      // echo '</pre>';
-
       return view('admin.event')->with('event', $event)->with('title', $event->name);
     }
 
@@ -76,6 +72,7 @@ class EventController extends Controller
       $event->description = trim($request->get('description'));
       $event->link = trim($request->get('link'));
       $event->price = doubleval(str_replace(',', '.', $request->get('price')));
+      $event->quota = intval($request->get('quota'));
       $event->organizer_id = $organizer_id;
       $event->application_form = intval($request->get('application_form'));
       $event->save();
@@ -132,6 +129,7 @@ class EventController extends Controller
       $event->description = trim($request->get('description'));
       $event->link = trim($request->get('link'));
       $event->price = doubleval(str_replace(',', '.', $request->get('price')));
+      $event->quota = intval($request->get('quota'));
       $event->organizer_id = $organizer_id;
       $event->application_form = intval($request->get('application_form'));
       $event->save();

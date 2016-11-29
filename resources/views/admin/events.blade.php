@@ -39,6 +39,7 @@
                     <th>@lang('global.date')</th>
                     <th>@lang('global.place')</th>
                     <th>@lang('global.organizer')</th>
+                    <th class="text-center">@lang('global.applications')/@lang('global.quota')</th>
                     <th></th>
                   </tr>
                 </thead>
@@ -49,6 +50,7 @@
                     <td>{{ date('d/m/Y H:i', strtotime($event->start_at)) }}</td>
                     <td>{{ $event->place }}</td>
                     <td>{{ $event->organizer->name }}</td>
+                    <td class="text-center">{{ $event->application_form ? $event->applications->count().'/':'' }}<b>{{ $event->quota ?: 'Sınırsız' }}</b></td>
                     <td class="icon-column">
                       <a href="{{ url('management/event/show/'.$event->id) }}"><span rel="tooltip" title="@lang('global.show')" data-placement="bottom"><i class="fa fa-search" aria-hidden="true"></i></span></a>
                       <a href="{{ url('management/event/edit/'.$event->id) }}"><span rel="tooltip" title="@lang('global.edit')" data-placement="bottom"><i class="fa fa-pencil" aria-hidden="true"></i></span></a>
