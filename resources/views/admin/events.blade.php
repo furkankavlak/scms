@@ -50,6 +50,7 @@
                     <td>{{ $event->place }}</td>
                     <td>{{ $event->organizer->name }}</td>
                     <td class="icon-column">
+                      <a href="{{ url('management/event/show/'.$event->id) }}"><span rel="tooltip" title="@lang('global.show')" data-placement="bottom"><i class="fa fa-search" aria-hidden="true"></i></span></a>
                       <a href="{{ url('management/event/edit/'.$event->id) }}"><span rel="tooltip" title="@lang('global.edit')" data-placement="bottom"><i class="fa fa-pencil" aria-hidden="true"></i></span></a>
                       <a href="{{ url('management/event/delete/'.$event->id) }}" onclick="return confirm('@lang('global.delete_confirm')');"><span rel="tooltip" title="@lang('global.delete')" data-placement="bottom"><i class="fa fa-trash" aria-hidden="true"></i></span></a>
                     </td>

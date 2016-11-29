@@ -21,6 +21,18 @@ class EventController extends Controller
       return view('admin.events')->with('events', $events)->with('title', trans('global.events'));
     }
 
+    public function show($id)
+    {
+      $event = Event::find($id);
+      if(!$event) abort(404);
+
+      // echo '<pre>';
+      // echo $event->applications();
+      // echo '</pre>';
+
+      return view('admin.event')->with('event', $event)->with('title', $event->name);
+    }
+
     public function add()
     {
       return view('admin.event-form')->with('title', trans('global.add_event'));

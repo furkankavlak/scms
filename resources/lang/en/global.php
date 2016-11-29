@@ -22,6 +22,7 @@ return [
     'date' => 'Date',
     'save' => 'Save',
     'submit' => 'Submit',
+    'detail' => 'Detail',
 
     'name' => 'Name',
     'place' => 'Place',

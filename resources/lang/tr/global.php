@@ -22,6 +22,7 @@ return [
     'date' => 'Tarih',
     'save' => 'Kaydet',
     'submit' => 'Gönder',
+    'detail' => 'Detaylar',
 
     'name' => 'Ad',
     'place' => 'Yer',

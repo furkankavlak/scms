@@ -21,4 +21,9 @@ class Event extends Model
     {
       return $this->hasOne('App\Organizer', 'id', 'organizer_id');
     }
+    public function applications()
+    {
+      // return $this->hasMany('App\User', 'id');
+      return $this->hasMany('App\EventApplication', 'event_id');
+    }
 }
