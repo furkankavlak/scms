@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateEventsApplicationsTable extends Migration
+class CreateEventApplicationsTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,7 +13,7 @@ class CreateEventsApplicationsTable extends Migration
      */
     public function up()
     {
-        Schema::create('events_applications', function (Blueprint $table) {
+        Schema::create('event_applications', function (Blueprint $table) {
             $table->increments('id');
             $table->integer('event_id');
             $table->integer('user_id')->nullable();
@@ -37,6 +37,6 @@ class CreateEventsApplicationsTable extends Migration
      */
     public function down()
     {
-        Schema::drop('events_applications');
+        Schema::drop('event_applications');
     }
 }

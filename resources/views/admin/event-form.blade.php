@@ -134,6 +134,10 @@
                             <label for="quota" class="control-label col-lg-3">@lang('global.quota')</label>
                             <div class="col-lg-6">
                                 <input class="form-control " id="quota" name="quota" type="number" value="{{ isset($event) ? $event->quota : old('quota') }}" placeholder="@lang('global.unlimited')" />
+                                <label for="hide_quota">
+                                  <input id="hide_quota" type="checkbox" name="hide_quota" value="1" {{ (isset($event) ? $event->hide_quota : old('hide_quota'))==1 ? ' checked':'' }}>
+                                  @lang('global.hide_quota')
+                                </label>
                                 @if ($errors->has('quota'))
                                     <div class="alert alert-block alert-danger fade in">
                                         <strong>{{ $errors->first('quota') }}</strong>

@@ -9,6 +9,19 @@
 @section('content')
 <div class="row">
     <div class="col-lg-12">
+        @if (Session::has('message'))
+        <div class="flash alert-success">
+            <p class="panel-body">
+                {{ Session::get('message') }}
+            </p>
+        </div>
+        @elseif (Session::has('error'))
+        <div class="flash alert-danger">
+            <p class="panel-body">
+                {{ Session::get('error') }}
+            </p>
+        </div>
+        @endif
         <section class="panel">
           <header class="panel-heading tab-bg-dark-navy-blue">
             <ul class="nav nav-tabs nav-justified ">
@@ -43,10 +56,9 @@
                       <td>{{ $application->name }}</td>
                       <td>{{ $application->email }}</td>
                       <td>{{ $application->phone }}</td>
-                      <td>{{ $application->phone }}</td>
+                      <td>{{ $application->user_id ? $application->user->name : '-' }}</td>
                       <td class="icon-column">
-                        <a href="{{ url('management/event/edit/'.$event->id) }}"><span rel="tooltip" title="@lang('global.edit')" data-placement="bottom"><i class="fa fa-pencil" aria-hidden="true"></i></span></a>
-                        <a href="{{ url('management/event/delete/'.$event->id) }}" onclick="return confirm('@lang('global.delete_confirm')');"><span rel="tooltip" title="@lang('global.delete')" data-placement="bottom"><i class="fa fa-trash" aria-hidden="true"></i></span></a>
+                        <a href="{{ url('management/event/application/delete/'.$application->id) }}" onclick="return confirm('@lang('global.delete_confirm')');"><span rel="tooltip" title="@lang('global.delete')" data-placement="bottom"><i class="fa fa-trash" aria-hidden="true"></i></span></a>
                       </td>
                     </tr>
                     @endforeach

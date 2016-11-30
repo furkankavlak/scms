@@ -16,10 +16,8 @@ class EventApplication extends Model
      */
     protected $dates = ['deleted_at'];
 
-    /**
-     * The table associated with the model.
-     *
-     * @var string
-     */
-    protected $table = 'events_applications';
+    public function user()
+    {
+      return $this->hasOne('App\User', 'id', 'user_id');
+    }
 }

@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\Http\Requests;
 
 use App\Event;
+use App\EventApplication;
 use App\Organizer;
 
 use Carbon\Carbon;
@@ -75,6 +76,7 @@ class EventController extends Controller
       $event->quota = intval($request->get('quota'));
       $event->organizer_id = $organizer_id;
       $event->application_form = intval($request->get('application_form'));
+      $event->hide_quota = intval($request->get('hide_quota'));
       $event->save();
 
       return back()->withMessage(trans('global.event_added'));
@@ -132,6 +134,7 @@ class EventController extends Controller
       $event->quota = intval($request->get('quota'));
       $event->organizer_id = $organizer_id;
       $event->application_form = intval($request->get('application_form'));
+      $event->hide_quota = intval($request->get('hide_quota'));
       $event->save();
 
       return back()->withMessage(trans('global.event_edited'));
@@ -140,10 +143,17 @@ class EventController extends Controller
 
     public function delete($id)
     {
-      $event= Event::find($id);
+      $event = Event::find($id);
       $event->delete();
 
       return back()->withMessage(trans('global.event_deleted'));
+    }
 
+    public function deleteApplication($id)
+    {
+      $application = EventApplication::find($id);
+      $application->delete();
+
+      return back()->withMessage(trans('global.application_deleted'));
     }
 }
