@@ -1,10 +1,10 @@
 
 <!DOCTYPE html>
-<!--[if IE 8]> <html lang="en" class="ie8"> <![endif]-->
-<!--[if IE 9]> <html lang="en" class="ie9"> <![endif]-->
-<!--[if !IE]><!--> <html lang="en"> <!--<![endif]-->
+<!--[if IE 8]> <html lang="{{ config('app.locale', 'tr') }}" class="ie8"> <![endif]-->
+<!--[if IE 9]> <html lang="{{ config('app.locale', 'tr') }}" class="ie9"> <![endif]-->
+<!--[if !IE]><!--> <html lang="{{ config('app.locale', 'tr') }}"> <!--<![endif]-->
 <head>
-	<title>{{ config('app.name', 'SCMS') }}</title>
+	<title>{{ isset($title) ? $title.' - ':'' }}{{ config('app.name', 'SCMS') }}</title>
 
 	<!-- Meta -->
 	<meta charset="utf-8">

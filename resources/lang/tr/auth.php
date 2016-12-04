@@ -40,6 +40,7 @@ return [
 
     'remember_me' => 'Beni Hatırla',
     'forgot_password' => 'Şifreni mi unuttun?',
+    'not_a_member' => 'Üyemiz değil misin?',
 
     'day' => 'Gün',
     'month' => 'Ay',

@@ -40,6 +40,7 @@ return [
 
     'remember_me' => 'Remember Me',
     'forgot_password' => 'Forgot Your Password?',
+    'not_a_member' => 'Still not a member?',
 
     'day' => 'Day',
     'month' => 'Month',

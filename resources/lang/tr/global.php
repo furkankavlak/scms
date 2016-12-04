@@ -76,6 +76,7 @@ return [
     'member_list' => 'Üye Listesi',
     'edit_member' => 'Üye Düzenle',
     'member_confirmation' => 'Üye Onayı',
+    'application' => 'Başvuru',
     'applications' => 'Başvurular',
     'member_edited' => 'Üye başarıyla düzenlendi.',
     'member_confirmed' => 'Üye kabul edildi.',

@@ -76,6 +76,7 @@ return [
     'member_list' => 'Member List',
     'edit_member' => 'Edit Member',
     'member_confirmation' => 'Member Confirmation',
+    'application' => 'Application',
     'applications' => 'Applications',
     'member_edited' => 'Member was edited successfully.',
     'member_confirmed' => 'Member confirmed successfully.',
