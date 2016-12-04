@@ -80,6 +80,10 @@ Route::group(['middleware' => ['auth', 'admin']], function () {
     Route::post('management/meeting/edit/{id}', 'MeetingController@update');
     Route::get('management/meeting/delete/{id}', 'MeetingController@delete');
 
+    Route::get('management/settings', 'SettingController@all');
+    Route::get('management/setting/edit/{id}', 'SettingController@edit');
+    Route::post('management/setting/edit/{id}', 'SettingController@update');
+
 
 
 });

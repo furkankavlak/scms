@@ -175,6 +175,8 @@ return [
     'meeting_closed' => 'Meeting was closed successfully.',
     'meeting_deleted' => 'Meeting was deleted successfully.',
 
+    'settings' => 'Settings',
+
     'application_form' => 'Application Form',
     'all_rights_reserved' => 'All rights reserved.',
     'apply_now' => 'Hemen Başvur',

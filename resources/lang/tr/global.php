@@ -175,6 +175,13 @@ return [
     'meeting_closed' => 'Toplantı başarıyla kapatıldı.',
     'meeting_deleted' => 'Toplantı başarıyla silindi.',
 
+    'setting' => 'Ayar',
+    'value' => 'Değer',
+    'settings' => 'Ayarlar',
+    'edit_setting' => 'Ayar Düzenle',
+    'setting_edited' => 'Ayar başarıyla düzenlendi.',
+    'setting_deleted' => 'Ayar başarıyla silindi.',
+
     'application_form' => 'Başvuru Formu',
     'all_rights_reserved' => 'Her hakkı saklıdır.',
     'apply_now' => 'Hemen Başvur',

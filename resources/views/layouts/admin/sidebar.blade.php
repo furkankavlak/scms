@@ -149,6 +149,12 @@
                       </li>
                     </ul>
                 </li>
+                <li>
+                    <a href="{{ url('management/settings') }}" @if(Request::is('management/setting*')) class="active" @endif >
+                        <i class="fa fa-cogs"></i>
+                        <span>@lang('global.settings')</span>
+                    </a>
+                </li>
             </ul>
           </div>
         <!-- sidebar menu end-->
