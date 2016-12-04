@@ -30,7 +30,7 @@ class RegisterController extends Controller
      *
      * @var string
      */
-    protected $redirectTo = '/';
+    protected $redirectTo = '/welcome';
 
     /**
      * Create a new controller instance.
@@ -54,12 +54,14 @@ class RegisterController extends Controller
             'department' => 'required|integer',
             'student_number' => 'required|integer|unique:users',
             'grade' => 'required|integer',
-            'gender' => 'required|integer|min:1',
+            'gender' => 'required|integer|not_in:0',
             'name' => 'required|max:255',
             'email' => 'required|email|max:255|unique:users',
             'password' => 'required|min:6|confirmed',
             'phone' => 'required',
-            'birthday' => 'required|date_format:d/m/Y',
+            'b_day' => 'required|integer',
+            'b_month' => 'required|integer',
+            'b_year' => 'required|integer',
         ]);
     }
 
@@ -84,7 +86,7 @@ class RegisterController extends Controller
             'email' => $data['email'],
             'password' => bcrypt($data['password']),
             'phone' => $data['phone'],
-            'birthday' => Carbon::createFromFormat('d/m/Y', $data['birthday']),
+            'birthday' => Carbon::createFromFormat('d/m/Y', $data['b_day'].'/'.$data['b_month'].'/'.$data['b_year']),
             'whatsapp' => $whatsapp,
         ]);
     }

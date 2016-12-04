@@ -1,47 +1,20 @@
-<!DOCTYPE html>
-<html>
-    <head>
-        <title>Unauthorized request.</title>
+@extends('layouts.master')
 
-        <link href="https://fonts.googleapis.com/css?family=Lato:100" rel="stylesheet" type="text/css">
+@section('style')
+<link rel="stylesheet" href="{{ asset('assets/css/pages/page_404_error.css') }}">
+@endsection
 
-        <style>
-            html, body {
-                height: 100%;
-            }
-
-            body {
-                margin: 0;
-                padding: 0;
-                width: 100%;
-                color: #B0BEC5;
-                display: table;
-                font-weight: 100;
-                font-family: 'Lato', sans-serif;
-            }
-
-            .container {
-                text-align: center;
-                display: table-cell;
-                vertical-align: middle;
-            }
-
-            .content {
-                text-align: center;
-                display: inline-block;
-            }
-
-            .title {
-                font-size: 72px;
-                margin-bottom: 40px;
-            }
-        </style>
-    </head>
-    <body>
-        <div class="container">
-            <div class="content">
-                <div class="title">Unauthorized request.</div>
-            </div>
-        </div>
-    </body>
-</html>
+@section('content')
+<div class="container content">
+	<div class="row">
+		<div class="col-md-8 col-md-offset-2">
+			<div class="error-v1">
+				<span class="error-v1-title">401</span>
+				<span>@lang('global.401_error_title')</span>
+				<p>@lang('global.401_error_text')</p>
+				<a class="btn-u btn-bordered" href="{{ url('./') }}">@lang('global.back_home')</a>
+			</div>
+		</div>
+	</div>
+</div>
+@endsection

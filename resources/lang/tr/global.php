@@ -174,5 +174,21 @@ return [
     'meeting_closed' => 'Toplantı başarıyla kapatıldı.',
     'meeting_deleted' => 'Toplantı başarıyla silindi.',
 
+    'application_form' => 'Başvuru Formu',
+    'all_rights_reserved' => 'Her hakkı saklıdır.',
+    'apply_now' => 'Hemen Başvur',
 
+    'contact_us' => 'İletişim',
+    'about_us' => 'Hakkımızda',
+
+    'back_home' => 'Anasayfaya Dön',
+
+    '404_error_title' => 'Bir Hata Var!',
+    '404_error_text' => 'Aradığınız sayfa bulunamadı.',
+
+    '401_error_title' => 'Yetkisiz Erişim',
+    '401_error_text' => 'Bu sayfayı görmek için yetkiniz bulunmamaktadır.',
+
+    'confirmation_error_title' => 'Üyeliğiniz henüz onaylanmamıştır.',
+    'confirmation_error_text' => 'Üyeliğiniz onaylandıktan sonra tarafınıza bir e-mail gönderilecektir.',
 ];

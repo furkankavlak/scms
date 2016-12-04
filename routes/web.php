@@ -15,7 +15,7 @@
 //     return view('welcome');
 // });
 
-Route::get('/', function () { return view('home'); });
+Route::get('/', 'HomeController@index');
 
 Route::group(['middleware' => ['auth', 'admin']], function () {
     Route::get('management', 'AdminController@home');

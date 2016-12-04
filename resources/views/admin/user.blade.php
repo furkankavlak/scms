@@ -32,6 +32,9 @@
         <div class="panel-body">
             <dl class="dl-horizontal">
 
+              <dt>@lang('global.grade')</dt>
+              <dd>@lang('auth.'.$user->grade())</dd>
+
               <dt>@lang('global.department')</dt>
               <dd>{{ $user->department->name }}</dd>
 
@@ -49,10 +52,10 @@
               <hr>
 
               <dt>@lang('global.gender')</dt>
-              <dd>{{ $user->gender() }}</dd>
+              <dd>@lang('auth.'.$user->gender())</dd>
 
               <dt>@lang('global.birthday')</dt>
-              <dd>{{ date("d F Y", strtotime($user->birthday)) }}</dd>
+              <dd>{{ date("d", strtotime($user->birthday)) }} @lang('auth.month_'.date("n", strtotime($user->birthday))) {{ date("Y", strtotime($user->birthday)) }}</dd>
 
               <dt>@lang('global.phone')</dt>
               <dd>{{ $user->phone }}</dd>

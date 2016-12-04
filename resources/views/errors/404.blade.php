@@ -1,47 +1,21 @@
-<!DOCTYPE html>
-<html>
-    <head>
-        <title>Not found.</title>
+@extends('layouts.master')
 
-        <link href="https://fonts.googleapis.com/css?family=Lato:100" rel="stylesheet" type="text/css">
+@section('style')
+<link rel="stylesheet" href="{{ asset('assets/css/pages/page_404_error6.css') }}">
+@endsection
 
-        <style>
-            html, body {
-                height: 100%;
-            }
-
-            body {
-                margin: 0;
-                padding: 0;
-                width: 100%;
-                color: #B0BEC5;
-                display: table;
-                font-weight: 100;
-                font-family: 'Lato', sans-serif;
-            }
-
-            .container {
-                text-align: center;
-                display: table-cell;
-                vertical-align: middle;
-            }
-
-            .content {
-                text-align: center;
-                display: inline-block;
-            }
-
-            .title {
-                font-size: 72px;
-                margin-bottom: 40px;
-            }
-        </style>
-    </head>
-    <body>
-        <div class="container">
-            <div class="content">
-                <div class="title">Not found.</div>
-            </div>
-        </div>
-    </body>
-</html>
+@section('content')
+<div class="error-bg">
+	<div class="container">
+		<div class="row">
+			<div class="col-md-8 col-md-offset-2">
+				<div class="error-v7">
+					<h1>@lang('global.404_error_title')</h1>
+					<span class="sorry">@lang('global.404_error_text')</span>
+					<strong class="h1">404</strong>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+@endsection

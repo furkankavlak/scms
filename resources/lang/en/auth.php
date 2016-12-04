@@ -36,8 +36,35 @@ return [
     'login' => 'Login',
     'logout' => 'Logout',
     'submit' => 'Submit',
+    'apply' => 'Apply',
 
     'remember_me' => 'Remember Me',
     'forgot_password' => 'Forgot Your Password?',
 
+    'day' => 'Day',
+    'month' => 'Month',
+    'year' => 'Year',
+
+    'male' => 'Male',
+    'female' => 'Female',
+
+    'prep_student' => 'Prep Student',
+    '1st' => '1st',
+    '2nd' => '2nd',
+    '3rd' => '3rd',
+    '4th' => '4th',
+    'graduated' => 'Graduated',
+
+    'month_1' => 'January',
+    'month_2' => 'February',
+    'month_3' => 'March',
+    'month_4' => 'April',
+    'month_5' => 'May',
+    'month_6' => 'June',
+    'month_7' => 'July',
+    'month_8' => 'August',
+    'month_9' => 'September',
+    'month_10' => 'October',
+    'month_11' => 'November',
+    'month_12' => 'December',
 ];

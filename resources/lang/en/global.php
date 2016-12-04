@@ -174,5 +174,21 @@ return [
     'meeting_closed' => 'Meeting was closed successfully.',
     'meeting_deleted' => 'Meeting was deleted successfully.',
 
+    'application_form' => 'Application Form',
+    'all_rights_reserved' => 'All rights reserved.',
+    'apply_now' => 'Hemen Başvur',
 
+    'contact_us' => 'Contact Us',
+    'about_us' => 'About Us',
+
+    'back_home' => 'Back Home',
+
+    '404_error_title' => 'That\'s an Error!',
+    '404_error_text' => 'The requested URL was not found on this server. That\'s all we know.',
+
+    '401_error_title' => 'Unauthorized request',
+    '401_error_text' => 'You are not authorized to see this page.',
+
+    'confirmation_error_title' => '',
+    'confirmation_error_text' => '',
 ];
