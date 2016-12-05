@@ -24,6 +24,6 @@ class Photo extends Model
 
     public function photo($size)
     {
-      return url('photos/gallery/'.$size.'/'.($this->photo ? $this->photo : 'default').'.jpg');
+      return url('images/gallery/'.$size.'/'.($this->photo ? $this->photo : 'default').'.jpg');
     }
 }

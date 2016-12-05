@@ -31,9 +31,6 @@
 	<link rel="stylesheet" href="{{ asset('assets/plugins/line-icons/line-icons.css') }}">
 	<link rel="stylesheet" href="{{ asset('assets/plugins/font-awesome/css/font-awesome.min.css') }}">
 	<link rel="stylesheet" href="{{ asset('assets/plugins/fancybox/source/jquery.fancybox.css') }}">
-	<link rel="stylesheet" href="{{ asset('assets/plugins/owl-carousel/owl-carousel/owl.carousel.css') }}">
-	<link rel="stylesheet" href="{{ asset('assets/plugins/master-slider/masterslider/style/masterslider.css') }}">
-	<link rel='stylesheet' href="{{ asset('assets/plugins/master-slider/masterslider/skins/black-2/style.css') }}">
 
 	<!-- CSS Pages Style -->
 	@yield('style')

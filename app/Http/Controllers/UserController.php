@@ -30,7 +30,7 @@ class UserController extends Controller
     {
       $user = User::find($id);
       if(!$user) abort(404);
-      
+
       return view('admin.user')->with('user', $user)->with('title', $user->name);
     }
 
@@ -45,7 +45,7 @@ class UserController extends Controller
     public function update(Request $request, $id)
     {
       $validator = Validator::make($request->all(), [
-        'group' => 'required|integer|min:1',
+        'group' => 'required|integer',
         'team' => 'required|integer',
         'department' => 'required|integer|min:1',
         'student_number' => 'required|integer',

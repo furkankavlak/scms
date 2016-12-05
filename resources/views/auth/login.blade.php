@@ -43,7 +43,7 @@
 					<img src="{{ asset('assets/img/logo.png') }}" alt="" style="width: 70%">
 				</a>
 				<h2 class="margin-bottom-30">@lang('auth.login')</h2>
-				<form class="form-horizontal" role="form" method="POST" action="{{ url('/login') }}">
+				<form class="form-horizontal" role="form" method="POST" action="{{ url('/giris') }}">
 					{{ csrf_field() }}
 					<div class="login-block">
 						@if ($errors->has('email'))
@@ -75,7 +75,7 @@
 								</li>
 
 								<li class="pull-right">
-									<a href="{{ url('/password/reset') }}">@lang('auth.forgot_password')</a>
+									<a href="{{ url('/sifre/sifirla') }}">@lang('auth.forgot_password')</a>
 								</li>
 							</ul>
 						</div>
@@ -87,7 +87,7 @@
 						</div>
 
 						<div class="social-login text-center">
-							<p>@lang('auth.not_a_member') <a href="{{ url('/register') }}">@lang('global.apply_now')</a></p>
+							<p>@lang('auth.not_a_member') <a href="{{ url('/basvuru') }}">@lang('global.apply_now')</a></p>
 						</div>
 					</div>
 				</form>

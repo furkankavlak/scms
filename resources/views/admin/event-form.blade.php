@@ -2,6 +2,8 @@
 
 @section('style')
 <link rel="stylesheet" type="text/css" href="{{ asset('bucket/js/bootstrap-datetimepicker/css/datetimepicker.css') }}" />
+<link href="{{ asset('bucket/js/froala_editor_2/css/froala_editor.min.css') }}" rel="stylesheet" type="text/css" />
+<link href="{{ asset('bucket/js/froala_editor_2/css/froala_style.min.css') }}" rel="stylesheet" type="text/css" />
 @endsection
 
 @section('content')
@@ -26,7 +28,7 @@
   											</p>
   									</div>
   									@endif
-                    <form class="form-horizontal" id="event-form" method="post">
+                    <form class="form-horizontal" id="event-form" method="post" enctype="multipart/form-data">
                         {{ csrf_field() }}
                         <div class="form-group ">
                             <label for="name" class="control-label col-lg-3">@lang('global.event_name')</label>
@@ -185,6 +187,17 @@
                                 @endif
                             </div>
                         </div>
+                        <div class="form-group ">
+                            <label for="photo" class="control-label col-lg-3">@lang('global.photo')</label>
+                            <div class="col-lg-6">
+                                <input id="photo" name="photo" type="file" />
+                                @if ($errors->has('photo'))
+                                    <div class="alert alert-block alert-danger fade in">
+                                        <strong>{{ $errors->first('photo') }}</strong>
+                                    </div>
+                                @endif
+                            </div>
+                        </div>
                         <div class="form-group">
                             <div class="col-lg-offset-3 col-lg-6">
                                 <button class="btn btn-primary" type="submit">@lang('global.save')</button>
@@ -200,6 +213,7 @@
 @endsection
 
 @section('script')
+<script type="text/javascript" src="{{ asset('bucket/js/froala_editor_2/js/froala_editor.min.js') }}"></script>
 <script type="text/javascript" src="{{ asset('bucket/js/jquery.validate.min.js') }}"></script>
 <script type="text/javascript" src="{{ asset('bucket/js/bootstrap-datetimepicker/js/bootstrap-datetimepicker.js') }}"></script>
 <script type="text/javascript" src="{{ asset('bucket/js/slug.js') }}"></script>
@@ -219,5 +233,9 @@
   $("#name").keyup(function(){
     $("#slug").val(slug($(this).val()));
   });
+
+  $('textarea[name="description"]').froalaEditor({
+    language: 'tr'
+  })
 </script>
 @endsection

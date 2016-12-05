@@ -16,6 +16,12 @@
 // });
 
 Route::get('/', 'HomeController@index');
+Route::get('etkinlikler', 'HomeController@events');
+Route::get('etkinlik/{id}', 'HomeController@event');
+Route::get('galeriler', 'HomeController@galleries');
+Route::get('galeri/{id}', 'HomeController@gallery');
+Route::get('duyurular', 'HomeController@announcements');
+Route::get('duyuru/{id}', 'HomeController@announcement');
 
 Route::group(['middleware' => ['auth', 'admin']], function () {
     Route::get('management', 'AdminController@home');
@@ -83,6 +89,13 @@ Route::group(['middleware' => ['auth', 'admin']], function () {
     Route::get('management/settings', 'SettingController@all');
     Route::get('management/setting/edit/{id}', 'SettingController@edit');
     Route::post('management/setting/edit/{id}', 'SettingController@update');
+
+    Route::get('management/slide/list', 'SlideController@all');
+    Route::get('management/slide/add', 'SlideController@add');
+    Route::post('management/slide/add', 'SlideController@store');
+    Route::get('management/slide/edit/{id}', 'SlideController@edit');
+    Route::post('management/slide/edit/{id}', 'SlideController@update');
+    Route::get('management/slide/delete/{id}', 'SlideController@delete');
 
 
 

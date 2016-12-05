@@ -4,63 +4,53 @@
     <div class="container">
       <div class="row">
         <!-- About Us -->
-        <div class="col-md-3 sm-margin-bottom-40">
+        <div class="col-md-6 sm-margin-bottom-40">
           <div class="heading-footer"><h2>@lang('global.about_us')</h2></div>
-          <p>@lang('global.about_us_text')</p>
+          <p>{{ Setting::get('about_us') }}</p>
         </div>
         <!-- End About Us -->
 
-        <!-- Recent News -->
         <div class="col-md-3 sm-margin-bottom-40">
-          <div class="heading-footer"><h2>Recent News</h2></div>
-          <ul class="list-unstyled link-news">
-            <li>
-              <a href="#">Apple Conference</a>
-              <small>12 July, 2014</small>
-            </li>
-            <li>
-              <a href="#">Bootstrap Update</a>
-              <small>12 July, 2014</small>
-            </li>
-            <li>
-              <a href="#">Themeforest Templates</a>
-              <small>12 July, 2014</small>
-            </li>
-          </ul>
-        </div>
-        <!-- End Recent News -->
-
-        <!-- Useful Links -->
-        <div class="col-md-3 sm-margin-bottom-40">
-          <div class="heading-footer"><h2>Useful Links</h2></div>
           <ul class="list-unstyled footer-link-list">
-            <li><a href="#">About Us</a></li>
-            <li><a href="#">Portfolio</a></li>
-            <li><a href="#">Latest jobs</a></li>
-            <li><a href="#">Community</a></li>
-            <li><a href="#">Contact Us</a></li>
+            <li>
+              <a href="{{ url('/') }}">
+                @lang('global.home')
+              </a>
+            </li>
+            <li>
+              <a href="{{ url('etkinlikler') }}">
+                @lang('global.events')
+              </a>
+            </li>
+            <li>
+              <a href="{{ url('galeriler') }}">
+                @lang('global.galleries')
+              </a>
+            </li>
+            <li>
+              <a href="{{ url('duyurular') }}">
+                @lang('global.announcements')
+              </a>
+            </li>
+            @if (Auth::guest())
+            <li><a href="{{ url('/giris') }}">@lang('global.login')</a></li>
+            <li><a href="{{ url('/basvuru') }}">@lang('global.application_form')</a></li>
+            @endif
           </ul>
         </div>
-        <!-- End Useful Links -->
 
         <!-- Contacts -->
         <div class="col-md-3">
-          <div class="heading-footer"><h2>Contacts</h2></div>
+          <div class="heading-footer"><h2>@lang('global.contact_us')</h2></div>
           <ul class="list-unstyled contacts">
             <li>
               <i class="radius-3x fa fa-map-marker"></i>
-              795 Folsom Ave, Suite 600,
-              San Francisco, CA 94107
-            </li>
-            <li>
-              <i class="radius-3x fa fa-phone"></i>
-              (+123) 456 7890<br>
-              (+123) 456 7891
+              {!! Setting::get('address') !!}
             </li>
             <li>
               <i class="radius-3x fa fa-globe"></i>
-              <a href="#">toronto@gmail.com</a><br>
-              <a href="#">www.toronto.com</a>
+              <a href="mailto:{{ Setting::get('email') }}">{{ Setting::get('email') }}</a><br>
+              <a href="http://{{ Setting::get('web') }}">{{ Setting::get('web') }}</a>
             </li>
           </ul>
         </div>

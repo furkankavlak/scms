@@ -12,6 +12,7 @@ use App\Organizer;
 
 use Carbon\Carbon;
 use Validator;
+use Image;
 
 class EventController extends Controller
 {
@@ -39,7 +40,7 @@ class EventController extends Controller
     {
       $validator = Validator::make($request->all(), [
         'name' => 'required|min:3',
-        'slug' => 'required|min:3',
+        'slug' => 'required|min:3|unique:events',
         'start' => 'required|date_format:d/m/Y H:i',
         'end' => 'required|date_format:d/m/Y H:i',
         'place' => 'required|min:3',
@@ -78,6 +79,25 @@ class EventController extends Controller
       $event->application_form = intval($request->get('application_form'));
       $event->hide_quota = intval($request->get('hide_quota'));
       $event->save();
+
+      if($request->file('photo')){
+          $img = Image::make($request->file('photo')->getRealPath());
+          $filename  = $event->id.'-'.trim($request->get('slug')).'-'.substr(time(), 4, 6).rand(100,999);
+
+          $img->backup();
+          $img
+            ->resize(1080, null, function ($constraint) { $constraint->aspectRatio(); $constraint->upsize(); } )
+            ->save('images/event/big/' . $filename . '.jpg');
+
+          $img->reset();
+          $img
+            ->resize(480, null, function ($constraint) { $constraint->aspectRatio(); $constraint->upsize(); })
+            ->save('images/event/medium/' . $filename . '.jpg');
+
+
+          $event->photo = $filename;
+          $event->save();
+      }
 
       return back()->withMessage(trans('global.event_added'));
 
@@ -136,6 +156,25 @@ class EventController extends Controller
       $event->application_form = intval($request->get('application_form'));
       $event->hide_quota = intval($request->get('hide_quota'));
       $event->save();
+
+      if($request->file('photo')){
+          $img = Image::make($request->file('photo')->getRealPath());
+          $filename  = $event->id.'-'.trim($request->get('slug')).'-'.substr(time(), 4, 6).rand(100,999);
+
+          $img->backup();
+          $img
+            ->resize(1080, null, function ($constraint) { $constraint->aspectRatio(); $constraint->upsize(); } )
+            ->save('images/event/big/' . $filename . '.jpg');
+
+          $img->reset();
+          $img
+            ->resize(480, null, function ($constraint) { $constraint->aspectRatio(); $constraint->upsize(); })
+            ->save('images/event/medium/' . $filename . '.jpg');
+
+
+          $event->photo = $filename;
+          $event->save();
+      }
 
       return back()->withMessage(trans('global.event_edited'));
 

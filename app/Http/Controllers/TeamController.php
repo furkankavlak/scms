@@ -27,7 +27,7 @@ class TeamController extends Controller
     {
       $validator = Validator::make($request->all(), [
         'name' => 'required|min:3',
-        'slug' => 'required|min:3'
+        'slug' => 'required|min:3|unique:teams'
       ]);
 
       if ($validator->fails()) {

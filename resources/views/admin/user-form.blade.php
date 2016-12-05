@@ -30,9 +30,9 @@
 
                             <div class="col-md-6">
                                 <select class="form-control" name="group">
-                                  <option value="0"></option>
+                                  <option value=""></option>
                                   @foreach(App\User::getGroups() as $key => $group)
-                                  <option value="{{ $key }}"{{ $key==$user->group_id ? ' selected':'' }}>{{ $group }}</option>
+                                  <option value="{{ $key }}"{{ $key==$user->group_id ? ' selected':'' }}>@lang('auth.'.$group)</option>
                                   @endforeach
                                 </select>
 

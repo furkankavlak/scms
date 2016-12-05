@@ -44,7 +44,7 @@
 					</a>
 					<h2 class="margin-bottom-30">@lang('global.application_form')</h2>
 
-					<form class="form-horizontal" role="form" method="POST" action="{{ url('/register') }}">
+					<form class="form-horizontal" role="form" method="POST" action="{{ url('/basvuru') }}">
 						{{ csrf_field() }}
 
             @if ($errors->has('name'))

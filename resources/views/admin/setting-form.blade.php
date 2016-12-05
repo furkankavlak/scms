@@ -1,5 +1,10 @@
 @extends('layouts.admin.master')
 
+@section('style')
+<!-- <link href="{{ asset('bucket/js/froala_editor_2/css/froala_editor.min.css') }}" rel="stylesheet" type="text/css" />
+<link href="{{ asset('bucket/js/froala_editor_2/css/froala_style.min.css') }}" rel="stylesheet" type="text/css" /> -->
+@endsection
+
 @section('content')
 <div class="row">
     <div class="col-lg-12">
@@ -50,9 +55,15 @@
 @endsection
 
 @section('script')
+<!-- <script type="text/javascript" src="{{ asset('bucket/js/froala_editor_2/js/froala_editor.min.js') }}"></script> -->
 <script type="text/javascript" src="{{ asset('bucket/js/jquery.validate.min.js') }}"></script>
 <script type="text/javascript" src="{{ asset('bucket/js/slug.js') }}"></script>
 <script type="text/javascript">
   $("#setting-form").validate();
+  // $('textarea').froalaEditor({
+  //   toolbarButtons: ['undo', 'redo' , '|', 'bold', 'italic', 'underline', 'strikethrough', 'subscript', 'superscript', 'outdent', 'indent', 'clearFormatting', 'insertTable', 'html'],
+  //   toolbarButtonsXS: ['undo', 'redo' , '-', 'bold', 'italic', 'underline'],
+  //   language: 'tr'
+  // })
 </script>
 @endsection

@@ -103,6 +103,8 @@ return [
     'department_edited' => 'Department was edited successfully.',
     'department_deleted' => 'Department was deleted successfully.',
 
+    'upcoming' => 'Upcoming',
+    'past' => 'Past',
     'event' => 'Event',
     'events' => 'Events',
     'add_event' => 'Add Event',
@@ -125,6 +127,7 @@ return [
     'unlimited' => 'Unlimited',
     'hide_quota' => 'Hide number of quotas',
     'link' => 'Link',
+    'event_page' => 'Event Page',
     'organizer' => 'Organizer',
     'other' => 'Other',
     'application_form' => 'Application Form',
@@ -142,6 +145,19 @@ return [
     'gallery_added' => 'Gallery was added successfully.',
     'gallery_edited' => 'Gallery was edited successfully.',
     'gallery_deleted' => 'Gallery was deleted successfully.',
+
+    'slide' => 'Slide',
+    'slides' => 'Slides',
+    'add_slide' => 'Add Slide',
+    'edit_slide' => 'Edit Slide',
+    'slide_title' => 'Slide Title',
+    'slide_text' => 'Slide Text',
+    'slide_image' => 'Slide Image',
+    'slide_button_text' => 'Button Text',
+    'slide_button_url' => 'Button URL',
+    'slide_added' => 'Slide was added successfully.',
+    'slide_edited' => 'Slide was edited successfully.',
+    'slide_deleted' => 'Slide was deleted successfully.',
 
     'photo' => 'Photo',
     'photo_name' => 'Photo Name',
@@ -176,10 +192,15 @@ return [
     'meeting_deleted' => 'Meeting was deleted successfully.',
 
     'settings' => 'Settings',
+    'setting' => 'Setting',
+    'value' => 'Value',
+    'edit_setting' => 'Edit Setting',
+    'setting_edited' => 'Setting was edited successfully.',
+    'setting_deleted' => 'Setting was deleted successfully.',
 
     'application_form' => 'Application Form',
     'all_rights_reserved' => 'All rights reserved.',
-    'apply_now' => 'Hemen Başvur',
+    'apply_now' => 'Apply Now',
 
     'contact_us' => 'Contact Us',
     'about_us' => 'About Us',

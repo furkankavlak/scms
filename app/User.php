@@ -59,10 +59,10 @@ class User extends Authenticatable
      * @var array
      */
     private static $groups = array(
-      1 => 'Member',
-      10 => 'Chairman of the Board',
-      11 => 'Member of the Board',
-      99 => 'Old Member'
+      1 => 'member',
+      10 => 'chairman_of_the_board',
+      11 => 'member_of_the_board',
+      99 => 'old_member'
     );
 
 
@@ -110,22 +110,22 @@ class User extends Authenticatable
 
     public function photo($size)
     {
-      return url('photos/profile/'.$size.'/'.($this->photo ? $this->photo : 'default').'.jpg');
+      return url('images/profile/'.$size.'/'.($this->photo ? $this->photo : 'default').'.jpg');
     }
 
     public function group()
     {
-      return self::$groups[$this->group_id];
+      return trans('auth.'.self::$groups[$this->group_id]);
     }
 
     public function grade()
     {
-      return self::$grades[$this->grade];
+      return trans('auth.'.self::$grades[$this->grade]);
     }
 
     public function gender()
     {
-      return self::$genders[$this->gender];
+      return trans('auth.'.self::$genders[$this->gender]);
     }
 
     public static function getGroups()

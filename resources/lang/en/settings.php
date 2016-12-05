@@ -20,4 +20,8 @@ return [
     'social_trello' => 'Social Media - Trello Link',
     'social_slack' => 'Social Media - Slack Link',
     'about_us' => 'About Us',
+    'slogan' => 'Slogan',
+    'web' => 'Web Site',
+    'email' => 'E-mail',
+    'address' => 'Address',
 ];

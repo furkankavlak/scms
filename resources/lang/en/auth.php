@@ -56,6 +56,11 @@ return [
     '4th' => '4th',
     'graduated' => 'Graduated',
 
+    'member' => 'Member',
+    'chairman_of_the_board' => 'Chairman of the Board',
+    'member_of_the_board' => 'Member of the Board',
+    'old_member' => 'Old Member',
+
     'month_1' => 'January',
     'month_2' => 'February',
     'month_3' => 'March',

@@ -56,6 +56,11 @@ return [
     '4th' => '4. Sınıf',
     'graduated' => 'Mezun',
 
+    'member' => 'Üye',
+    'chairman_of_the_board' => 'Yönetim Kurulu Başkanı',
+    'member_of_the_board' => 'Yönetim Kurulu Üyesi',
+    'old_member' => 'Eski Üye',
+
     'month_1' => 'Ocak',
     'month_2' => 'Şubat',
     'month_3' => 'Mart',

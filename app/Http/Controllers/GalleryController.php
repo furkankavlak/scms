@@ -38,7 +38,7 @@ class GalleryController extends Controller
     {
       $validator = Validator::make($request->all(), [
         'name' => 'required|min:3',
-        'slug' => 'required|min:3'
+        'slug' => 'required|min:3|unique:galleries'
       ]);
 
       if ($validator->fails()) {
@@ -59,7 +59,7 @@ class GalleryController extends Controller
     {
       $gallery = Gallery::find($id);
       if(!$gallery) abort(404);
-      
+
       return view('admin.gallery-form')->with('gallery', $gallery)->with('title', trans('global.edit_gallery'));
     }
 
@@ -119,18 +119,18 @@ class GalleryController extends Controller
           $img->backup();
           $img
             ->resize(1080, null, function ($constraint) { $constraint->aspectRatio(); $constraint->upsize(); } )
-            ->save('photos/gallery/big/' . $filename . '.jpg');
+            ->save('images/gallery/big/' . $filename . '.jpg');
 
           $img->reset();
           $img
             ->resize(720, null, function ($constraint) { $constraint->aspectRatio(); $constraint->upsize(); })
-            ->save('photos/gallery/medium/' . $filename . '.jpg');
+            ->save('images/gallery/medium/' . $filename . '.jpg');
 
           $img->reset();
           $img
             ->resize(250, null, function ($constraint) { $constraint->aspectRatio(); $constraint->upsize(); })
             ->crop(250,250)
-            ->save('photos/gallery/small/' . $filename . '.jpg');
+            ->save('images/gallery/small/' . $filename . '.jpg');
 
           $photo = new Photo();
           $photo->gallery_id = $gallery->id;

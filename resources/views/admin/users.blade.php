@@ -53,7 +53,7 @@
                     <td>{{ $user->student_number }}</td>
                     <td>{{ $user->name }}</td>
                     <td>{{ $user->department->name }}</td>
-                    <td>@lang('auth.'.$user->grade())</td>
+                    <td>{{ $user->grade() }}</td>
                     <td class="icon-column">
                       <a href="{{ url('management/member/show/'.$user->id) }}"><span rel="tooltip" title="@lang('global.show')" data-placement="bottom"><i class="fa fa-search" aria-hidden="true"></i></span></a>
                       <a href="{{ url('management/member/edit/'.$user->id) }}"><span rel="tooltip" title="@lang('global.edit')" data-placement="bottom"><i class="fa fa-pencil" aria-hidden="true"></i></span></a>

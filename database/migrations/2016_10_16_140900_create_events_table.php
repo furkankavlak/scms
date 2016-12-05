@@ -26,6 +26,7 @@ class CreateEventsTable extends Migration
             $table->smallInteger('quota');
             $table->tinyInteger('organizer_id');
             $table->string('link');
+            $table->string('photo')->nullable();
             $table->boolean('application_form');
             $table->boolean('hide_quota');
             $table->timestamps();

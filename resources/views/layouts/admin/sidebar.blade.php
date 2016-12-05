@@ -110,6 +110,26 @@
                     </ul>
                 </li>
                 <li class="sub-menu">
+                    <a href="javascript:;" @if(Request::is('management/slide*')) class="active" @endif >
+                        <i class="fa fa-picture-o"></i>
+                        <span>@lang('global.slides')</span>
+                    </a>
+                    <ul class="sub">
+                      <li @if(Request::is('management/slide/add')) class="active" @endif >
+                        <a href="{{ url('management/slide/add') }}">
+                          <i class="fa fa-calendar-plus-o"></i>
+                          <span>@lang('global.add_slide')</span>
+                        </a>
+                      </li>
+                      <li @if(Request::is('management/slide/list')) class="active" @endif >
+                        <a href="{{ url('management/slide/list') }}">
+                          <i class="fa fa-calendar"></i>
+                          <span>@lang('global.slides')</span>
+                        </a>
+                      </li>
+                    </ul>
+                </li>
+                <li class="sub-menu">
                     <a href="javascript:;" @if(Request::is('management/announcement*')) class="active" @endif >
                         <i class="fa fa-bullhorn"></i>
                         <span>@lang('global.announcements')</span>

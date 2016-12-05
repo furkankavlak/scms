@@ -25,24 +25,29 @@
         <div class="collapse navbar-collapse navbar-responsive-collapse">
           <div class="menu-container">
             <ul class="nav navbar-nav">
-              <li class="active">
+              <li @if(Request::is('/')) class="active" @endif>
                 <a href="{{ url('/') }}">
                   @lang('global.home')
                 </a>
               </li>
-              <li>
-                <a href="./">
+              <li @if(Request::is('etkinlik*')) class="active" @endif>
+                <a href="{{ url('etkinlikler') }}">
                   @lang('global.events')
                 </a>
               </li>
-              <li>
-                <a href="./">
-                  @lang('global.gallery')
+              <li @if(Request::is('galeri*')) class="active" @endif>
+                <a href="{{ url('galeriler') }}">
+                  @lang('global.galleries')
+                </a>
+              </li>
+              <li @if(Request::is('duyuru*')) class="active" @endif>
+                <a href="{{ url('duyurular') }}">
+                  @lang('global.announcements')
                 </a>
               </li>
               @if (Auth::guest())
-              <li><a href="{{ url('/login') }}">@lang('global.login')</a></li>
-              <li><a href="{{ url('/register') }}">@lang('global.application_form')</a></li>
+              <li><a href="{{ url('/giris') }}">@lang('global.login')</a></li>
+              <li><a href="{{ url('/basvuru') }}">@lang('global.application_form')</a></li>
               @else
               <li class="dropdown">
                   <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">
@@ -51,13 +56,13 @@
 
                   <ul class="dropdown-menu" role="menu">
                       <li>
-                          <a href="{{ url('/logout') }}"
+                          <a href="{{ url('/cikis') }}"
                               onclick="event.preventDefault();
                                        document.getElementById('logout-form').submit();">
                               @lang('auth.logout')
                           </a>
 
-                          <form id="logout-form" action="{{ url('/logout') }}" method="POST" style="display: none;">
+                          <form id="logout-form" action="{{ url('/cikis') }}" method="POST" style="display: none;">
                               {{ csrf_field() }}
                           </form>
                       </li>

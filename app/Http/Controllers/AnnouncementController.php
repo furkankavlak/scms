@@ -36,7 +36,7 @@ class AnnouncementController extends Controller
     {
       $validator = Validator::make($request->all(), [
         'title' => 'required|min:3',
-        'slug' => 'required|min:3',
+        'slug' => 'required|min:3|unique:announcements',
         'content' => 'required|min:3'
       ]);
 
@@ -59,7 +59,7 @@ class AnnouncementController extends Controller
     {
       $announcement = Announcement::find($id);
       if(!$announcement) abort(404);
-      
+
       return view('admin.announcement-form')->with('announcement', $announcement)->with('title', trans('global.edit_announcement'));
     }
 
